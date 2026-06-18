@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /submit/success
+
+Sitemap: https://nishantcreations.com/sitemap.xml

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"/><title>Story Submission — Nishant Creations</title></head>
+<body style="margin:0; padding:0; background:#f0f0f0; font-family:system-ui,sans-serif;">
+  <div style="max-width:680px; margin:32px auto; background:#fff; border:1px solid #ddd;">
+
+    <!-- Header -->
+    <div style="background:#0D0D0D; padding:28px 32px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="width:32px;height:32px;background:#fff;display:inline-flex;align-items:center;justify-content:center;margin-right:12px;">
+          <span style="font-family:Georgia,serif;color:#0D0D0D;font-weight:bold;font-size:14px;">N</span>
+        </div>
+        <div style="display:inline-block; vertical-align:middle;">
+          <p style="color:#fff;font-size:16px;font-family:Georgia,serif;margin:0;font-weight:600;">Nishant Creations</p>
+          <p style="color:#999;font-size:11px;margin:2px 0 0;letter-spacing:0.1em;text-transform:uppercase;">Story Submission Portal</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meta bar -->
+    <div style="padding:16px 32px; background:#fafaf8; border-bottom:1px solid #eee;">
+      <table style="width:100%;">
+        <tr>
+          <td>
+            <p style="margin:0; font-size:11px; color:#999; text-transform:uppercase; letter-spacing:0.08em;">Submission ID</p>
+            <p style="margin:4px 0 0; font-size:13px; color:#0D0D0D; font-weight:600; font-family:monospace;">{{submission_id}}</p>
+          </td>
+          <td style="text-align:right;">
+            <p style="margin:0; font-size:11px; color:#999; text-transform:uppercase; letter-spacing:0.08em;">Author</p>
+            <p style="margin:4px 0 0; font-size:13px; color:#0D0D0D; font-weight:600;">{{author_name}}</p>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Quick summary -->
+    <div style="padding:20px 32px; border-bottom:1px solid #eee; background:#fff;">
+      <table style="width:100%; border-collapse:collapse; border:1px solid #eee;">
+        <tr>
+          <td style="padding:8px 12px; background:#f9f9f9; width:35%; font-size:11px; color:#555; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid #eee;">Story Title</td>
+          <td style="padding:8px 12px; font-size:13px; color:#111; font-weight:600; border-bottom:1px solid #eee;">{{story_title}}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; background:#f9f9f9; font-size:11px; color:#555; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; border-bottom:1px solid #eee;">Genre</td>
+          <td style="padding:8px 12px; font-size:13px; color:#111; border-bottom:1px solid #eee;">{{genre}}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; background:#f9f9f9; font-size:11px; color:#555; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Author Email</td>
+          <td style="padding:8px 12px; font-size:13px; color:#111;">{{author_email}}</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Pitch highlight -->
+    <div style="padding:20px 32px; border-bottom:1px solid #eee;">
+      <p style="margin:0 0 8px; font-size:11px; color:#999; text-transform:uppercase; letter-spacing:0.08em;">One-Line Pitch</p>
+      <p style="margin:0; font-size:15px; color:#0D0D0D; font-family:Georgia,serif; font-style:italic; line-height:1.5;">"{{one_line_pitch}}"</p>
+    </div>
+
+    <!-- Full HTML body -->
+    <div style="padding:24px 32px;">
+      <p style="margin:0 0 16px; font-size:11px; color:#999; text-transform:uppercase; letter-spacing:0.08em;">Complete Submission Details</p>
+      {{email_html}}
+    </div>
+
+    <!-- Footer -->
+    <div style="padding:16px 32px; background:#0D0D0D; text-align:center;">
+      <p style="margin:0; font-size:11px; color:#666; letter-spacing:0.06em; text-transform:uppercase;">
+        Nishant Creations · Independent Publishing · nishantcreations.com
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
