@@ -49,7 +49,7 @@ export const team: TeamMember[] = [
     name: "Riya Singh",
     role: "Author",
     bio: "Author & Story Partner of Nishant Creations. She is a passionate storyteller. Recent Books: Bhoot Bhaiya, Bhoot Bhaiya 2",
-    profileImage: undefined,
+    profileImage: "/team/riya.png",
     socials: {
       twitter: "https://twitter.com/RiyaDSingh_",
         instagram: "https://instagram.com/riya_dsingh_",
@@ -63,7 +63,7 @@ export const team: TeamMember[] = [
     name: "Bhumi Mehta",
     role: "Cover Designer",
     bio: "Cover Designer for Nishant Creations. She is a passionate artist. Recent Works: Bhoot Bhaiya, Bhoot Bhaiya 2",
-    profileImage: undefined,
+    profileImage: "/team/bhumi.png",
     socials: {
         instagram: "https://instagram.com/artistic_mehta",
     },
