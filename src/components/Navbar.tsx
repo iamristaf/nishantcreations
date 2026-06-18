@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -19,9 +20,14 @@ export function Navbar() {
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-7 h-7 bg-ink flex items-center justify-center flex-shrink-0">
-            <span className="text-white font-serif text-xs font-bold">N</span>
-          </div>
+          <Image
+            src="/logo.png"
+            alt="Nishant Creations Logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain"
+            priority
+          />
           <span className="font-serif text-base font-semibold text-ink tracking-tight">
             Nishant Creations
           </span>

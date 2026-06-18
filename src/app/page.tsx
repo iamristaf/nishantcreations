@@ -75,7 +75,9 @@ export default function HomePage() {
                 </p>
               </div>
               <a
-                href="#download"
+                href="https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT"
+                target="_blank"
+  rel="noopener noreferrer"
                 className="btn-secondary text-xs py-2.5 px-5 w-fit mt-auto"
               >
                 Download APK

@@ -43,8 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nishant Creations — Independent Publishing",
-    description:
-      "Submit your story for a chance to get published.",
+    description: "Submit your story for a chance to get published.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -74,7 +73,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.png" type="image/png" />
       </head>
       <body>
         <Navbar />
