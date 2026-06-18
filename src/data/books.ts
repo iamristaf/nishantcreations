@@ -67,7 +67,7 @@ export const books: Book[] = [
     id: "her-last-gift-to-me",
     title: "Her Last Gift to Me",
     author: "Nishant Creations",
-    coverImage: "/books/hlgtm.jpg",
+    coverImage: "/books/HLGTM.jpg",
     genre: "Romance / Drama",
     language: "English",
     publishedYear: 2026,
