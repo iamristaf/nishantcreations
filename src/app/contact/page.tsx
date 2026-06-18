@@ -25,7 +25,7 @@ export default function ContactPage() {
               href="mailto:entrocomedy@gmail.com"
               className="font-serif text-lg text-ink hover:text-ink-muted transition-colors"
             >
-              entrocomedy@gmail.com
+              nishanttcreations@gmail.com
             </a>
             <p className="text-xs text-ink-light font-sans mt-2">
               We respond within 3–5 business days.
