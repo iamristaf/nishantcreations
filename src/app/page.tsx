@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PartnersSection } from "@/components/PartnersSection";
 
 export const metadata: Metadata = {
   title: "Nishant Creations — A New Home for Writers and Readers",
   description:
-    "Submit your story for publishing consideration or download the Nishant Creations app. Our full platform is launching soon.",
+    "Submit your story for publishing consideration or download the Nishant Creations app.",
 };
 
 const benefits = [
@@ -22,13 +23,6 @@ export default function HomePage() {
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-24">
         <div className="max-w-3xl">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 mb-8">
-            <div className="w-2 h-2 rounded-full bg-ink animate-pulse" />
-            <span className="editorial-label">Coming Soon</span>
-          </div>
-
-          {/* Heading */}
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-medium text-ink leading-[1.08] tracking-tight mb-6">
             A New Home<br />
             <em className="not-italic text-ink-muted">for Writers</em><br />
@@ -36,12 +30,10 @@ export default function HomePage() {
           </h1>
 
           <p className="text-base md:text-lg text-ink-muted font-sans font-light leading-relaxed max-w-xl mb-12">
-            Our full platform is launching soon. Meanwhile, submit your story for a chance to get published — or download the Nishant Creations app.
+            Submit your story for a chance to get published or download the Nishant Creations app.
           </p>
 
-          {/* Action Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Primary Card */}
             <div className="border border-ink bg-ink p-8 flex flex-col gap-4">
               <div>
                 <p className="editorial-label text-ink-light mb-3">Author Programme</p>
@@ -58,12 +50,11 @@ export default function HomePage() {
               >
                 Submit Story
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
             </div>
 
-            {/* Secondary Card */}
             <div className="border border-rule bg-paper-warm p-8 flex flex-col gap-4">
               <div>
                 <p className="editorial-label mb-3">Mobile App</p>
@@ -77,12 +68,12 @@ export default function HomePage() {
               <a
                 href="https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT"
                 target="_blank"
-  rel="noopener noreferrer"
+                rel="noopener noreferrer"
                 className="btn-secondary text-xs py-2.5 px-5 w-fit mt-auto"
               >
                 Download APK 4.0.1
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M7 2v8M3 7l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M7 2v8M3 7l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
             </div>
@@ -90,7 +81,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider */}
       <div className="border-t border-rule" />
 
       {/* About */}
@@ -114,7 +104,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider */}
       <div className="border-t border-rule" />
 
       {/* Selection Process */}
@@ -136,9 +125,13 @@ export default function HomePage() {
           {benefits.map((benefit, i) => (
             <div key={i} className="bg-white p-7">
               <div className="w-6 h-6 border border-ink flex items-center justify-center mb-4">
-                <span className="text-ink font-sans text-xs font-medium">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-ink font-sans text-xs font-medium">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </div>
-              <p className="font-sans text-sm text-ink font-medium leading-snug">{benefit}</p>
+              <p className="font-sans text-sm text-ink font-medium leading-snug">
+                {benefit}
+              </p>
             </div>
           ))}
         </div>
@@ -147,7 +140,7 @@ export default function HomePage() {
           <Link href="/submit" className="btn-primary">
             Apply Now
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
           <Link href="/contact" className="btn-secondary">
@@ -156,7 +149,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Divider */}
+      <div className="border-t border-rule" />
+
+      <PartnersSection />
+
       <div className="border-t border-rule" />
 
       {/* CTA Banner */}
@@ -174,7 +170,7 @@ export default function HomePage() {
           >
             Submit Your Story
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
         </div>

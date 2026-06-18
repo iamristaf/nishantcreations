@@ -11,6 +11,8 @@ export function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
+    { href: "/books", label: "Books" },
+    { href: "/team", label: "Team" },
     { href: "/submit", label: "Submit" },
     { href: "/contact", label: "Contact" },
   ];
@@ -18,7 +20,6 @@ export function Navbar() {
   return (
     <header className="w-full border-b border-rule bg-white sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <Image
             src="/logo.png"
@@ -33,7 +34,6 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {links.map((link) => (
             <Link
@@ -53,7 +53,6 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Mobile menu button */}
         <button
           className="md:hidden p-2 text-ink"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -67,7 +66,6 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       {menuOpen && (
         <div className="md:hidden border-t border-rule bg-white">
           <nav className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-4">
