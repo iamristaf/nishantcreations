@@ -62,7 +62,7 @@ export const team: TeamMember[] = [
     id: "bhumi-mehta",
     name: "Bhumi Mehta",
     role: "Cover Designer",
-    bio: "Cover Designer for Nishant Creations. She is a passionate artist. Recent Works: Bhoot Bhaiya, Bhoot Bhaiya 2",
+    bio: "Cover Designer of Bhoot Bhaiya, Bhoot Bhaiya 2",
     profileImage: "/team/bhumi.png",
     socials: {
         instagram: "https://instagram.com/artistic_mehta",
