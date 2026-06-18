@@ -46,7 +46,7 @@ export function Footer() {
             © {new Date().getFullYear()} Nishant Creations. All rights reserved.
           </p>
           <p className="text-xs text-ink-light font-sans">
-            Independent Publishing · Est. 2024
+            Independent Publishing · Est. 2026
           </p>
         </div>
       </div>
