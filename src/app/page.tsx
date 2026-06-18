@@ -80,7 +80,7 @@ export default function HomePage() {
   rel="noopener noreferrer"
                 className="btn-secondary text-xs py-2.5 px-5 w-fit mt-auto"
               >
-                Download APK
+                Download APK 4.0.1
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M7 2v8M3 7l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
