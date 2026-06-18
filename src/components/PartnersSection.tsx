@@ -32,9 +32,6 @@ export function PartnersSection() {
         ))}
       </div>
 
-      <p className="text-xs text-ink-light font-sans mt-4">
-        Partner logos will appear here once distribution agreements are active.
-      </p>
     </section>
   );
 }
