@@ -24,6 +24,11 @@ function MoonIcon() {
 export function Footer() {
   const { theme, toggle } = useTheme();
 
+  const showFloatingNav = () => {
+    localStorage.setItem("nc-nav-hidden", "false");
+    window.location.reload();
+  };
+
   return (
     <footer className="bg-white dark:bg-[#0A0A0A] border-t border-rule dark:border-[#1E1E1E] mt-24 transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-6 py-16">
@@ -54,6 +59,7 @@ export function Footer() {
               <Link href="/" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Home</Link>
               <Link href="/books" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Books</Link>
               <Link href="/team" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Team</Link>
+              <Link href="/contests" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Contests</Link>
               <Link href="/submit" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Submit Your Story</Link>
               <Link href="/contact" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Contact</Link>
             </nav>
@@ -90,7 +96,6 @@ export function Footer() {
             {new Date().getFullYear()} Nishant Creations. All rights reserved.
           </p>
 
-          {/* Theme toggle */}
           <button
             onClick={toggle}
             className="flex items-center gap-2.5 px-4 py-2 border border-rule dark:border-[#2A2A2A] text-ink-muted dark:text-[#6B7280] hover:border-ink dark:hover:border-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-all duration-200"
