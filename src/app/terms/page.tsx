@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Acceptance of Terms",
-    content: `By accessing or using nishantcreations.com ("the Website") or submitting a story through our Author Submission Portal, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please do not use our Website or submission services.`,
+    content: `By accessing or using iamristaf.in ("the Website") or submitting a story through our Author Submission Portal, you agree to be bound by these Terms and Conditions. If you do not agree with any part of these terms, please do not use our Website or submission services.`,
   },
   {
     title: "Story Submissions",
@@ -32,7 +32,7 @@ const sections = [
   },
   {
     title: "Contact",
-    content: `For any questions regarding these Terms and Conditions, please contact us at entrocomedy@gmail.com.`,
+    content: `For any questions regarding these Terms and Conditions, please contact us at nishanttcreations@gmail.com.`,
   },
 ];
 
