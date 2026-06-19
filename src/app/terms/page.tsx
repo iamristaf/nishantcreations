@@ -12,7 +12,7 @@ const sections = [
   },
   {
     title: "Story Submissions",
-    content: `By submitting a story through our portal, you confirm that:\n\n• You are the sole author and owner of the submitted work.\n• The work is original and does not infringe upon the intellectual property rights of any third party.\n• The work is not under any existing publishing contract with another party.\n• All information provided in the submission form is accurate and truthful.\n\nSubmission does not guarantee publication. Nishant Creations reserves the right to accept or reject any submission at its sole discretion.`,
+    content: `By submitting a story through our portal, you confirm that:\n\n— You are the sole author and owner of the submitted work.\n— The work is original and does not infringe upon the intellectual property rights of any third party.\n— The work is not under any existing publishing contract with another party.\n— All information provided in the submission form is accurate and truthful.\n\nSubmission does not guarantee publication. Nishant Creations reserves the right to accept or reject any submission at its sole discretion.`,
   },
   {
     title: "Intellectual Property",
@@ -32,7 +32,7 @@ const sections = [
   },
   {
     title: "Contact",
-    content: `For any questions regarding these Terms and Conditions, please contact us at nishanttcreations@gmail.com.`,
+    content: `For any questions regarding these Terms and Conditions, please contact us at nishanttcreations@gmail.com or visit iamristaf.in.`,
   },
 ];
 
@@ -41,20 +41,38 @@ export default function TermsPage() {
     <div className="max-w-3xl mx-auto px-6 py-20">
       <p className="editorial-label mb-4">Legal</p>
       <div className="section-rule mb-6" />
-      <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink leading-tight mb-4">
+      <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink dark:text-[#E8E6E1] leading-tight mb-4">
         Terms & Conditions
       </h1>
-      <p className="text-sm text-ink-muted font-sans mb-12">
+      <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans mb-12">
         Last updated: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
       </p>
 
       <div className="space-y-10">
         {sections.map((section, i) => (
-          <div key={i} className="border-t border-rule pt-8">
-            <h2 className="font-serif text-xl text-ink font-medium mb-4">{section.title}</h2>
-            <p className="text-sm text-ink-muted font-sans leading-relaxed whitespace-pre-line">{section.content}</p>
+          <div key={i} className="border-t border-rule dark:border-[#1E1E1E] pt-8">
+            <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium mb-4">
+              {section.title}
+            </h2>
+            <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed whitespace-pre-line">
+              {section.content}
+            </p>
           </div>
         ))}
+      </div>
+
+      <div className="border-t border-rule dark:border-[#1E1E1E] mt-12 pt-8">
+        <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
+          Nishant Creations · nishanttcreations@gmail.com ·{" "}
+          <a
+            href="https://iamristaf.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
+          >
+            iamristaf.in
+          </a>
+        </p>
       </div>
     </div>
   );

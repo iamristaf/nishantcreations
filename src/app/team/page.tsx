@@ -4,23 +4,14 @@ import { team } from "@/data/team";
 
 export const metadata: Metadata = {
   title: "Our Team",
-  description:
-    "Meet the authors, cover designers, illustrators, and editors behind Nishant Creations.",
+  description: "Meet the authors, cover designers, illustrators, and editors behind Nishant Creations.",
 };
 
 function ProfilePlaceholder({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
-
+  const initials = name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
   return (
-    <div className="w-full h-full bg-paper-soft flex items-center justify-center">
-      <span className="font-serif text-3xl text-ink-muted font-medium">
-        {initials}
-      </span>
+    <div className="w-full h-full bg-paper-soft dark:bg-[#1A1A1A] flex items-center justify-center">
+      <span className="font-serif text-3xl text-ink-muted dark:text-[#4B5563] font-medium">{initials}</span>
     </div>
   );
 }
@@ -61,36 +52,33 @@ function WebsiteIcon() {
 export default function TeamPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-16">
-      {/* Page Header */}
-      <div className="mb-14 pb-10 border-b border-rule">
+      <div className="mb-14 pb-10 border-b border-rule dark:border-[#1E1E1E]">
         <p className="editorial-label mb-4">The People</p>
         <div className="section-rule mb-6" />
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink leading-tight">
+          <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink dark:text-[#E8E6E1] leading-tight">
             Our Team
           </h1>
-          <p className="text-sm text-ink-muted font-sans max-w-sm leading-relaxed">
+          <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-sm leading-relaxed">
             The authors, designers, illustrators, and editors who make Nishant Creations possible.
           </p>
         </div>
       </div>
 
-      {/* Team Grid */}
       {team.length === 0 ? (
-        <div className="flex flex-col items-center text-center py-24 border border-rule">
-          <p className="font-serif text-xl text-ink font-medium mb-2">
+        <div className="flex flex-col items-center text-center py-24 border border-rule dark:border-[#1E1E1E]">
+          <p className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium mb-2">
             Team profiles coming soon
           </p>
-          <p className="text-sm text-ink-muted font-sans">
+          <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans">
             We are putting together our team page. Check back soon.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.map((member) => (
-            <div key={member.id} className="border border-rule bg-white flex flex-col">
-              {/* Profile image or placeholder */}
-              <div className="relative w-full aspect-square bg-paper-soft border-b border-rule overflow-hidden">
+            <div key={member.id} className="border border-rule dark:border-[#1E1E1E] bg-white dark:bg-[#111111] flex flex-col">
+              <div className="relative w-full aspect-square bg-paper-soft dark:bg-[#1A1A1A] border-b border-rule dark:border-[#1E1E1E] overflow-hidden">
                 {member.profileImage ? (
                   <Image
                     src={member.profileImage}
@@ -104,65 +92,37 @@ export default function TeamPage() {
                 )}
               </div>
 
-              {/* Info */}
               <div className="p-6 flex flex-col flex-1">
                 <div className="mb-4">
                   <p className="editorial-label mb-2">{member.role}</p>
-                  <h2 className="font-serif text-xl font-medium text-ink leading-tight">
+                  <h2 className="font-serif text-xl font-medium text-ink dark:text-[#E8E6E1] leading-tight">
                     {member.name}
                   </h2>
                 </div>
-
                 {member.bio && (
-                  <p className="text-sm text-ink-muted font-sans font-light leading-relaxed mb-6">
+                  <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed mb-6">
                     {member.bio}
                   </p>
                 )}
-
-                {/* Socials */}
                 {member.socials && (
-                  <div className="mt-auto flex items-center gap-3 pt-4 border-t border-rule">
+                  <div className="mt-auto flex items-center gap-3 pt-4 border-t border-rule dark:border-[#1E1E1E]">
                     {member.socials.twitter && (
-                      <a
-                        href={member.socials.twitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink-light hover:text-ink transition-colors"
-                        aria-label="Twitter"
-                      >
+                      <a href={member.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Twitter">
                         <TwitterIcon />
                       </a>
                     )}
                     {member.socials.instagram && (
-                      <a
-                        href={member.socials.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink-light hover:text-ink transition-colors"
-                        aria-label="Instagram"
-                      >
+                      <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Instagram">
                         <InstagramIcon />
                       </a>
                     )}
                     {member.socials.linkedin && (
-                      <a
-                        href={member.socials.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink-light hover:text-ink transition-colors"
-                        aria-label="LinkedIn"
-                      >
+                      <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="LinkedIn">
                         <LinkedInIcon />
                       </a>
                     )}
                     {member.socials.website && (
-                      <a
-                        href={member.socials.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink-light hover:text-ink transition-colors"
-                        aria-label="Website"
-                      >
+                      <a href={member.socials.website} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Website">
                         <WebsiteIcon />
                       </a>
                     )}
