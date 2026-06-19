@@ -20,7 +20,7 @@ const sections = [
   },
   {
     title: "Data Retention",
-    content: `We retain submission data for a period of 12 months following the submission date. After this period, submission records may be deleted or anonymised. You may request deletion of your data at any time by contacting us at entrocomedy@gmail.com.`,
+    content: `We retain submission data for a period of 12 months following the submission date. After this period, submission records may be deleted or anonymised. You may request deletion of your data at any time by contacting us at nishanttcreations@gmail.com.`,
   },
   {
     title: "Cookies",
@@ -28,11 +28,11 @@ const sections = [
   },
   {
     title: "Your Rights",
-    content: `You have the right to:\n\n• Access the personal information we hold about you.\n• Request correction of inaccurate information.\n• Request deletion of your information.\n• Withdraw any consent you have previously given.\n\nTo exercise any of these rights, please contact us at entrocomedy@gmail.com.`,
+    content: `You have the right to:\n\n• Access the personal information we hold about you.\n• Request correction of inaccurate information.\n• Request deletion of your information.\n• Withdraw any consent you have previously given.\n\nTo exercise any of these rights, please contact us at nishanttcreations@gmail.com.`,
   },
   {
     title: "Contact",
-    content: `For any questions about this Privacy Policy or how we handle your personal information, please contact us at entrocomedy@gmail.com.`,
+    content: `For any questions about this Privacy Policy or how we handle your personal information, please contact us at nishanttcreations@gmail.com.`,
   },
 ];
 
