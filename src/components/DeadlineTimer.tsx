@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const DEADLINE = new Date("2026-06-30T23:59:59+05:30");
+const DEADLINE = new Date("2026-06-21T23:59:59+05:30");
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -69,7 +69,7 @@ export function DeadlineTimer() {
       </div>
 
       <p className="text-sm font-sans text-ink dark:text-[#E8E6E1] font-medium mb-4">
-        Submissions for the 2026 cycle are open until <strong>30 June 2026</strong>. Submit before the window closes.
+        Submissions for the 2026 cycle are open until <strong>21 June 2026</strong>. Submit before the window closes.
       </p>
 
       <div className="flex items-end gap-4">
@@ -93,7 +93,7 @@ export function DeadlineTimer() {
 
         <div className="pb-5 hidden sm:block">
           <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed">
-            Deadline: 30 June 2026, 11:59 PM IST
+            Deadline: 21 June 2026, 11:59 PM IST
           </p>
         </div>
       </div>

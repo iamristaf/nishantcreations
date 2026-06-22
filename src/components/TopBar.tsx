@@ -22,10 +22,10 @@ export function TopBar() {
         </Link>
 
         <Link
-          href="/submit"
+          href="/contests/abcw"
           className="hidden md:inline-flex items-center px-5 py-2 bg-ink dark:bg-[#E8E6E1] text-white dark:text-ink text-xs font-sans font-medium tracking-wide hover:bg-ink-muted dark:hover:bg-white transition-colors duration-200"
         >
-          Submit Story
+          ABCW Contest
         </Link>
       </div>
     </header>

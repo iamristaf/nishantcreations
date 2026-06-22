@@ -48,15 +48,6 @@ function TrophyIcon({ active }: { active: boolean }) {
   );
 }
 
-function SubmitIcon({ active }: { active: boolean }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 19V5" />
-      <path d="M5 12l7-7 7 7" />
-    </svg>
-  );
-}
-
 function ContactIcon({ active }: { active: boolean }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -113,7 +104,6 @@ const navItems: NavItem[] = [
   { href: "/books", label: "Books", icon: (a) => <BookIcon active={a} /> },
   { href: "/team", label: "Team", icon: (a) => <TeamIcon active={a} /> },
   { href: "/contests", label: "Contests", icon: (a) => <TrophyIcon active={a} /> },
-  { href: "/submit", label: "Submit", icon: (a) => <SubmitIcon active={a} /> },
   { href: "/contact", label: "Contact", icon: (a) => <ContactIcon active={a} /> },
 ];
 
@@ -303,20 +293,17 @@ export function FloatingNav() {
 
           {navItems.map((item) => {
             const active = pathname === item.href;
-            const isSubmit = item.href === "/submit";
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`relative flex items-center gap-2 rounded-full transition-all duration-200 ${
-                  isSubmit
-                    ? "px-4 py-2.5 bg-ink dark:bg-[#E8E6E1] text-white dark:text-ink hover:bg-ink-muted dark:hover:bg-white"
-                    : active
+                  active
                     ? "px-4 py-2.5 bg-paper-soft dark:bg-[#1E1E1E] text-ink dark:text-[#E8E6E1]"
                     : "px-3 py-2.5 md:px-4 text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] hover:bg-paper-soft dark:hover:bg-[#1A1A1A]"
                 }`}
               >
-                {item.icon(active || isSubmit)}
+                {item.icon(active)}
                 {isDesktop && !vertical && (
                   <span className="text-xs font-sans font-medium whitespace-nowrap">
                     {item.label}

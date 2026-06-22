@@ -203,10 +203,10 @@ export default function SYSPage() {
         ) : (
           <>
             <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
-              Submission form launching soon.
+              Submissions are closed for this cycle.
             </p>
             <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-6">
-              We are putting the finishing touches on the entry form for this contest. Check back shortly, or follow our updates to be the first to know.
+              The SYS 2026 submission window has ended. Thank you to everyone who submitted. Results will be shared in due course.
             </p>
             <Link href="/contests" className="btn-secondary text-sm">
               Browse Other Contests

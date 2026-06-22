@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SubmissionForm } from "@/components/SubmissionForm";
 import { DeadlineTimer } from "@/components/DeadlineTimer";
+
+// Flip this back to false when the next SYS cycle opens. The form component
+// itself is untouched and ready to reuse — only this page's gate changes.
+const SYS_SUBMISSIONS_CLOSED = true;
 
 export const metadata: Metadata = {
   title: "Submit Your Story",
@@ -9,6 +14,32 @@ export const metadata: Metadata = {
 };
 
 export default function SubmitPage() {
+  if (SYS_SUBMISSIONS_CLOSED) {
+    return (
+      <div className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <p className="editorial-label mb-4">Submissions Closed</p>
+        <div className="section-rule mx-auto mb-6" />
+        <h1 className="font-serif text-3xl md:text-4xl text-ink dark:text-[#E8E6E1] font-medium mb-5">
+          Submit Your Story is closed for this cycle.
+        </h1>
+        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-4">
+          Thank you to everyone who submitted. We are no longer accepting new entries for this cycle of the Submit Your Story programme.
+        </p>
+        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-8">
+          In the meantime, check out our Any Body Can Write contest — open now across novel, poem, book, and short story categories.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/contests/abcw" className="btn-primary text-sm">
+            View ABCW Contest
+          </Link>
+          <Link href="/contests" className="btn-secondary text-sm">
+            Browse All Contests
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto px-6 py-16">
 

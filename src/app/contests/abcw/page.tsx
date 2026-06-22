@@ -3,6 +3,7 @@ import Link from "next/link";
 import { contests } from "@/data/contests";
 import { ContestTimer } from "@/components/ContestTimer";
 import { ContestTimeline } from "@/components/ContestTimeline";
+import { ABCWSubmitCTA, ABCWSubmitHeaderButton } from "@/components/ABCWSubmitCTA";
 
 export const metadata: Metadata = {
   title: "Any Body Can Write (ABCW)",
@@ -47,6 +48,10 @@ export default function ABCWPage() {
         <p className="text-base text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed max-w-2xl">
           {contest.description}
         </p>
+
+        {contest.submissionUrl && !contest.submissionsClosed && (
+          <ABCWSubmitHeaderButton submissionUrl={contest.submissionUrl} />
+        )}
       </div>
 
       {/* Categories */}
@@ -156,7 +161,7 @@ export default function ABCWPage() {
             {
               step: "02",
               title: "Submit Your Entry",
-              desc: "Entry form opens soon. Check back for the submission link.",
+              desc: "Fill out the entry form and upload your writing.",
             },
             {
               step: "03",
@@ -183,15 +188,21 @@ export default function ABCWPage() {
 
       {/* CTA */}
       <div className="border border-rule dark:border-[#1E1E1E] bg-paper-soft dark:bg-[#111111] px-8 py-10 text-center">
-        <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
-          Submission form launching soon.
-        </p>
-        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-6">
-          We are putting the finishing touches on the entry form for this contest. Check back shortly, or follow our updates to be the first to know.
-        </p>
-        <Link href="/contests" className="btn-secondary text-sm">
-          Browse Other Contests
-        </Link>
+        {contest.submissionUrl && !contest.submissionsClosed ? (
+          <ABCWSubmitCTA submissionUrl={contest.submissionUrl} />
+        ) : (
+          <>
+            <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
+              Entries are currently closed.
+            </p>
+            <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-6">
+              Submissions for this contest cycle are no longer being accepted.
+            </p>
+            <Link href="/contests" className="btn-secondary text-sm">
+              Browse Other Contests
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

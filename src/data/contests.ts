@@ -24,9 +24,12 @@ export type Contest = {
   prizes: PrizeTier[];
   timeline: TimelinePhase[];
   // If the submission form for this contest is live, set this to the path
-  // it should link to (e.g. "/submit"). Leave undefined to show a
-  // "launching soon" message instead of a working link.
+  // it should link to (e.g. "/contests/abcw/submit"). Leave undefined to
+  // show a "launching soon" message instead of a working link.
   submissionUrl?: string;
+  // Set true once a contest's submission window has fully closed for this
+  // cycle. The form code stays in the project for reuse next cycle.
+  submissionsClosed?: boolean;
   // Optional manual override — set this to a phase id to force that phase
   // as "current" regardless of today's date. Leave undefined for automatic
   // date-based progress calculation.
@@ -43,7 +46,7 @@ export const contests: Contest[] = [
     description:
       "Any Body Can Write (ABCW) is Nishant Creations' open writing contest built on a simple belief: great writing can come from anyone, regardless of experience, background, or credentials. Whether you have a finished novel, a single poem, or a short story you have been sitting on, this is your chance to be seen, recognised, and rewarded.",
     startDate: "2026-07-17T00:00:00+05:30",
-    status: "upcoming",
+    status: "open",
     categories: ["Novel", "Poem", "Book", "Short Story"],
     prizes: [
       {
@@ -66,7 +69,7 @@ export const contests: Contest[] = [
       {
         id: "announcements",
         label: "Announcements",
-        startDate: "2026-07-15T00:00:00+05:30",
+        startDate: "2026-06-22T00:00:00+05:30",
         endDate: "2026-07-17T23:59:59+05:30",
       },
       {
@@ -100,7 +103,8 @@ export const contests: Contest[] = [
         endDate: "2026-08-27T23:59:59+05:30",
       },
     ],
-    // currentPhaseOverride: "review", // uncomment and set a phase id to manually pin a phase
+    submissionUrl: "/contests/abcw/submit",
+    // currentPhaseOverride: "review",
   },
   {
     id: "sys-2026",
@@ -111,7 +115,7 @@ export const contests: Contest[] = [
     description:
       "Submit Your Story (SYS) is Nishant Creations' yearly writing contest, open to authors across every category and experience level. This is the same author submission programme used to discover and publish new voices through Nishant Creations.",
     startDate: "2026-06-17T00:00:00+05:30",
-    status: "open",
+    status: "closed",
     categories: ["Novel", "Poem", "Book", "Short Story"],
     prizes: [
       {
@@ -125,12 +129,12 @@ export const contests: Contest[] = [
         id: "submissions",
         label: "Submission Window",
         startDate: "2026-06-17T00:00:00+05:30",
-        endDate: "2026-06-30T23:59:59+05:30",
+        endDate: "2026-06-21T23:59:59+05:30",
       },
       {
         id: "review",
         label: "Review Process",
-        startDate: "2026-07-01T00:00:00+05:30",
+        startDate: "2026-06-22T00:00:00+05:30",
         endDate: "2026-07-15T23:59:59+05:30",
       },
       {
@@ -140,7 +144,8 @@ export const contests: Contest[] = [
         endDate: "2026-07-16T23:59:59+05:30",
       },
     ],
-    submissionUrl: "/submit",
+    submissionsClosed: true,
+    // No submissionUrl — SYS is closed, no form link anywhere
   },
-  // To add a new contest, copy the object above, change every field, and add it to this array.
+  // To add a new contest, copy the object above and fill in all fields.
 ];

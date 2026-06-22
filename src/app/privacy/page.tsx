@@ -162,6 +162,8 @@ export default function PrivacyPage() {
         </div>
       </div>
 
+    
+
       {/* ── Footer note ── */}
       <div className="border-t border-rule dark:border-[#1E1E1E] mt-16 pt-8">
         <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans leading-relaxed">
