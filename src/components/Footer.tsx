@@ -60,11 +60,12 @@ export function Footer() {
               <Link href="/books" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Books</Link>
               <Link href="/team" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Team</Link>
               <Link href="/contests" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Contests</Link>
+              <Link href="/concerts" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Concerts & Events</Link>
               <Link href="/contact" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Contact</Link>
             </nav>
           </div>
 
-          {/* App */}
+          {/* Apps */}
           <div>
             <p className="editorial-label mb-4">Apps</p>
             <nav className="flex flex-col gap-2.5">
@@ -101,23 +102,19 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar with theme toggle */}
+        {/* Bottom bar */}
         <div className="border-t border-rule dark:border-[#1E1E1E] pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
             {new Date().getFullYear()} Nishant Creations. All rights reserved.
           </p>
-
           <button
             onClick={toggle}
             className="flex items-center gap-2.5 px-4 py-2 border border-rule dark:border-[#2A2A2A] text-ink-muted dark:text-[#6B7280] hover:border-ink dark:hover:border-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-all duration-200"
             aria-label="Toggle theme"
           >
             {theme === "light" ? <MoonIcon /> : <SunIcon />}
-            <span className="text-xs font-sans">
-              {theme === "light" ? "Dark Mode" : "Light Mode"}
-            </span>
+            <span className="text-xs font-sans">{theme === "light" ? "Dark Mode" : "Light Mode"}</span>
           </button>
-
           <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
             Independent Publishing · Est. 2024
           </p>
