@@ -80,6 +80,16 @@ export const team: TeamMember[] = [
         instagram: "https://instagram.com/ruhvaani",
     },
   },
+  {
+    id: "kanishka-rangra",
+    name: "Kanishka Rangra",
+    role: "Cover Designer",
+    bio: "Cover Designed for Nishant Creations. She is a passionate artist. Recent Works: Whispers: The Burning Mark",
+    profileImage: undefined,
+    socials: {
+        twitter: "https://x.com/gungun187702",
+    },
+  },
 
 
 ];
