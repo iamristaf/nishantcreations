@@ -21,7 +21,25 @@ export const books: Book[] = [
   // Always put "Nishant Creations App" first in buyLinks with isAppDownload: true.
   //
 
-
+{
+    id: "bhoot-bhaiya-2",
+    title: "Bhoot Bhaiya 2",
+    author: "Nishant, Riya Singh",
+    coverImage: "https://res.cloudinary.com/deywuvwvv/image/upload/v1780239350/Bhoot-Bhaiya-2-original_ejrtx2.png",
+    genre: "Horror",
+    language: "English",
+    publishedYear: 2026,
+    shortDescription: "A story of a youtuber who stucked in a tree while ghost hunting.",
+    buyLinks: [
+      {
+        platform: "Nishant Creations App",
+        url: "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+        isAppDownload: true,
+      },
+      { platform: "Amazon", url: "https://www.amazon.in/dp/B0HDTG1GMG" },
+      { platform: "Google Play", url: "#" },
+    ],
+  },
 {
     id: "bhoot-bhaiya",
     title: "Bhoot Bhaiya",
