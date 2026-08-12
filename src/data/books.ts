@@ -19,8 +19,46 @@ export type Book = {
 export const books: Book[] = [
   // To add a new book, copy the object below, fill in the fields, and add it to this array.
   // Always put "Nishant Creations App" first in buyLinks with isAppDownload: true.
-  //
-
+  // 
+  // 
+{
+    id: "whispers-1",
+    title: "Whispers: The Burning Mark",
+    author: "Nishant",
+    coverImage: "/books/whispers.png",
+    genre: "Thriller/ Mystery/ Suspense",
+    language: "English",
+    publishedYear: 2026,
+    shortDescription: "A story of a boy named Aren who saves his realms.",
+    buyLinks: [
+      {
+        platform: "Nishant Creations App",
+        url: "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+        isAppDownload: true,
+      },
+      { platform: "Amazon", url: "https://www.amazon.in/Whispers-Burning-Mark-Nishant-ebook/dp/B0H6KNC71K/" },
+      { platform: "Google Play", url: "https://play.google.com/store/books/details/NISHANT_Whispers?id=5wbuEQAAQBAJ" },
+    ],
+  },
+  {
+    id: "undersea-1",
+    title: "UnderSea: The Salt Throne",
+    author: "Nishant",
+    coverImage: "/books/undersea.png",
+    genre: "Horror",
+    language: "English",
+    publishedYear: 2026,
+    shortDescription: "There is an underwater realm which hides many secret and wars inside it.",
+    buyLinks: [
+      {
+        platform: "Nishant Creations App",
+        url: "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+        isAppDownload: true,
+      },
+      { platform: "Amazon", url: "https://www.amazon.in/UnderSea-Salt-Throne-Nishant-ebook/dp/B0H5924BVF" },
+      { platform: "Google Play", url: "https://play.google.com/store/books/details/Nishant_UnderSea?id=YsnmEQAAQBAJ" },
+    ],
+  },
 {
     id: "bhoot-bhaiya-2",
     title: "Bhoot Bhaiya 2",
