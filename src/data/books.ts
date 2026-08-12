@@ -25,7 +25,7 @@ export const books: Book[] = [
     id: "bhoot-bhaiya-2",
     title: "Bhoot Bhaiya 2",
     author: "Nishant, Riya Singh",
-    coverImage: "https://res.cloudinary.com/deywuvwvv/image/upload/v1780239350/Bhoot-Bhaiya-2-original_ejrtx2.png",
+    coverImage: "/books/bb2.png",
     genre: "Horror",
     language: "English",
     publishedYear: 2026,
