@@ -25,7 +25,7 @@ export const books: Book[] = [
     id: "whispers-1",
     title: "Whispers: The Burning Mark",
     author: "Nishant",
-    coverImage: "/books/whispers.png",
+    coverImage: "/books/Whispers.png",
     genre: "Thriller/ Mystery/ Suspense",
     language: "English",
     publishedYear: 2026,
