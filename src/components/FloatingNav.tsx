@@ -38,13 +38,6 @@ function TrophyIcon({ active }: { active: boolean }) {
     </svg>
   );
 }
-function MicIcon({ active }: { active: boolean }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" /><path d="M19 10v2a7 7 0 01-14 0v-2" /><path d="M12 19v4M8 23h8" />
-    </svg>
-  );
-}
 function ContactIcon({ active }: { active: boolean }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -91,8 +84,7 @@ const navItems: NavItem[] = [
   { href: "/", label: "Home", icon: (a) => <HomeIcon active={a} /> },
   { href: "/books", label: "Books", icon: (a) => <BookIcon active={a} /> },
   { href: "/team", label: "Team", icon: (a) => <TeamIcon active={a} /> },
-  { href: "/contests", label: "Contests", icon: (a) => <TrophyIcon active={a} /> },
-  { href: "/concerts", label: "Concerts", icon: (a) => <MicIcon active={a} /> },
+  { href: "/submissions", label: "Submissions", icon: (a) => <TrophyIcon active={a} /> },
   { href: "/contact", label: "Contact", icon: (a) => <ContactIcon active={a} /> },
 ];
 

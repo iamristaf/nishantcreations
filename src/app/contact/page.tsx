@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -22,7 +23,7 @@ export default function ContactPage() {
           <div className="border border-rule dark:border-[#1E1E1E] bg-white dark:bg-[#111111] p-8">
             <p className="editorial-label mb-3">Email</p>
             <a
-              href="mailto:entrocomedy@gmail.com"
+              href="mailto:nishanttcreations@gmail.com"
               className="font-serif text-lg text-ink dark:text-[#E8E6E1] hover:text-ink-muted dark:hover:text-[#6B7280] transition-colors"
             >
               nishanttcreations@gmail.com
@@ -32,16 +33,18 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="border border-rule dark:border-[#1E1E1E] bg-white dark:bg-[#111111] p-8">
-            <p className="editorial-label mb-3">Submissions</p>
-            <a
-              href="/submit"
-              className="font-serif text-lg text-ink dark:text-[#E8E6E1] hover:text-ink-muted dark:hover:text-[#6B7280] transition-colors"
+          <div className="border border-ink dark:border-[#E8E6E1] bg-ink dark:bg-[#E8E6E1] p-8">
+            <p className="text-xs font-sans font-medium tracking-widest uppercase text-gray-400 dark:text-ink-muted mb-3" style={{ letterSpacing: "0.18em" }}>
+              Free Publishing
+            </p>
+            <Link
+              href="/submissions"
+              className="font-serif text-lg text-white dark:text-ink hover:text-gray-300 dark:hover:text-ink-muted transition-colors"
             >
-              Use the submission form
-            </a>
-            <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans mt-2">
-              For story submissions, please use our dedicated form.
+              Submit Your Story →
+            </Link>
+            <p className="text-xs text-gray-400 dark:text-ink-muted font-sans mt-2">
+              Submit via our dedicated form. Selected stories are published for free.
             </p>
           </div>
         </div>
@@ -49,9 +52,9 @@ export default function ContactPage() {
         <div className="border-t border-rule dark:border-[#1E1E1E] pt-8">
           <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed">
             <strong className="text-ink dark:text-[#E8E6E1] font-medium">Note:</strong> We do not accept story manuscripts via email. Please use the{" "}
-            <a href="/submit" className="underline underline-offset-2 text-ink dark:text-[#E8E6E1] hover:text-ink-muted dark:hover:text-[#6B7280] transition-colors">
-              submission form
-            </a>{" "}
+            <Link href="/submissions" className="underline underline-offset-2 text-ink dark:text-[#E8E6E1] hover:text-ink-muted dark:hover:text-[#6B7280] transition-colors">
+              submissions form
+            </Link>{" "}
             for all story submissions.
           </p>
         </div>
