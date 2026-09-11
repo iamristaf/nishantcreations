@@ -22,7 +22,7 @@ export default function HomePage() {
             Submit your story for free publishing or download the Nishant Creations app.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Submit Story Card */}
             <div className="border border-ink dark:border-[#E8E6E1] bg-ink dark:bg-[#E8E6E1] p-7 flex flex-col gap-4">
               <div>
@@ -67,6 +67,30 @@ export default function HomePage() {
                 Download APK
                 <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
                   <path d="M7 2v8M3 7l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            {/* Audio Stories Card */}
+            <div className="border border-rule dark:border-[#1E1E1E] bg-paper-warm dark:bg-[#111111] p-7 flex flex-col gap-4">
+              <div>
+                <p className="editorial-label mb-3">Audio Podcast</p>
+                <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium leading-tight mb-3">
+                  Audio Stories
+                </h2>
+                <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed">
+                  Listen to our stories as audio podcasts — narrated tales from the Nishant Creations universe.
+                </p>
+              </div>
+              <a
+                href="https://stories.iamristaf.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary text-xs py-2.5 px-4 w-fit mt-auto"
+              >
+                Listen Now
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                  <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
             </div>
