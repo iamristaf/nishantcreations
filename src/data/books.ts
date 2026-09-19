@@ -21,6 +21,25 @@ export const books: Book[] = [
   // Always put "Nishant Creations App" first in buyLinks with isAppDownload: true.
   // 
   // 
+ {
+    id: "oversea-1",
+    title: "OverSea: The Salt Rule",
+    author: "Nishant",
+    coverImage: "https://res.cloudinary.com/deywuvwvv/image/upload/v1788359164/From_Nishant_Creations_nu5uxs.png",
+    genre: "Dark Romance",
+    language: "English",
+    publishedYear: 2026,
+    shortDescription: "There is an underwater realm which hides many secret and wars inside it.",
+    buyLinks: [
+      {
+        platform: "Nishant Creations App",
+        url: "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+        isAppDownload: true,
+      },
+      { platform: "Amazon", url: "https://www.amazon.in/OverSea-Salt-Rule-SeaWorld-Book-ebook/dp/B0HHJSF511" },
+      { platform: "Google Play", url: "https://play.google.com/store/books/details?id=qnAIEgAAQBAJ" },
+    ],
+  }, 
 {
     id: "whispers-1",
     title: "Whispers: The Burning Mark",
