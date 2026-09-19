@@ -25,7 +25,7 @@ export const books: Book[] = [
     id: "oversea-1",
     title: "OverSea: The Salt Rule",
     author: "Nishant",
-    coverImage: "/books/oversea.png",
+    coverImage: "/books/oversea.jpg",
     genre: "Dark Romance",
     language: "English",
     publishedYear: 2026,
