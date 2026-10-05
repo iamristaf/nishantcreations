@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AwardsPollBar } from "@/components/AwardsPollBar";
 import { TopBar } from "@/components/TopBar";
 import { FloatingNav } from "@/components/FloatingNav";
 import { Footer } from "@/components/Footer";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-white dark:bg-[#0A0A0A] transition-colors duration-300">
         <ThemeProvider>
+          <AwardsPollBar />
           <TopBar />
           <main className="pb-28 md:pb-24">{children}</main>
           <Footer />

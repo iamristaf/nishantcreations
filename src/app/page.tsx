@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AwardsVoteSection } from "@/components/AwardsVoteSection";
 import { PartnersSection } from "@/components/PartnersSection";
 
 export const metadata: Metadata = {
@@ -98,7 +99,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="border-t border-rule dark:border-[#1E1E1E]" />
+      <AwardsVoteSection />
 
       {/* About */}
       <section className="max-w-6xl mx-auto px-6 py-20">
