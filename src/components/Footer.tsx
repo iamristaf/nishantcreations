@@ -77,6 +77,12 @@ export function Footer() {
                 Download Android App
               </a>
               <Link
+                href="/cozy-colony"
+                className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
+              >
+                Cozy Colony (Game)
+              </Link>
+              <Link
                 href="/browser-memory/pro"
                 className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
               >
@@ -97,6 +103,7 @@ export function Footer() {
             <nav className="flex flex-col gap-2.5">
               <Link href="/terms" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Terms & Conditions</Link>
               <Link href="/privacy" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Privacy Policy</Link>
+              <Link href="/cozy-colony/privacy" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Cozy Colony Privacy Policy</Link>
             </nav>
           </div>
         </div>
