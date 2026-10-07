@@ -10,16 +10,19 @@ import { ThemeScript } from "@/components/ThemeScript";
 export const metadata: Metadata = {
   metadataBase: new URL("https://nishantcreations.com"),
   title: {
-    default: "Nishant Creations — Independent Publishing",
+    default: "Nishant Creations — Books, Audio, Apps & More",
     template: "%s | Nishant Creations",
   },
   description:
-    "Nishant Creations is an independent publishing initiative focused on discovering unique stories and helping new authors reach readers worldwide.",
+    "Nishant Creations is an independent studio: we publish books, tell audio stories, and build apps, games, browser extensions and tools.",
   keywords: [
     "Nishant Creations",
     "book publishing",
     "author submission",
     "indie publishing",
+    "audio stories",
+    "Browser Memory",
+    "Cozy Colony",
     "story submission",
     "publish your book",
     "eBook publishing",
@@ -32,15 +35,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://nishantcreations.com",
     siteName: "Nishant Creations",
-    title: "Nishant Creations — Independent Publishing",
+    title: "Nishant Creations — Books, Audio, Apps & More",
     description:
-      "Submit your story for a chance to get published. Nishant Creations is an independent publishing house helping new authors reach readers worldwide.",
+      "An independent studio publishing books, audio stories, apps, games and tools. Submit your story, listen, play and vote.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Nishant Creations" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nishant Creations — Independent Publishing",
-    description: "Submit your story for a chance to get published.",
+    title: "Nishant Creations — Books, Audio, Apps & More",
+    description: "An independent studio publishing books, audio stories, apps, games and tools.",
     images: ["/og-image.png"],
   },
   robots: {

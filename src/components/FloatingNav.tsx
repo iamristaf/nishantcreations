@@ -92,7 +92,7 @@ const navItems: NavItem[] = [
   { href: "/books", label: "Books", icon: (a) => <BookIcon active={a} /> },
   { href: "/team", label: "Team", icon: (a) => <TeamIcon active={a} /> },
   { href: "/submissions", label: "Submissions", icon: (a) => <TrophyIcon active={a} /> },
-  { href: "https://stories.iamristaf.in", label: "Podcast", icon: (a) => <PodcastIcon active={a} /> },
+  { href: "https://stories.iamristaf.in", label: "Audio", icon: (a) => <PodcastIcon active={a} /> },
   { href: "/contact", label: "Contact", icon: (a) => <ContactIcon active={a} /> },
 ];
 

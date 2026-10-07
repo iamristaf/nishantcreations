@@ -48,7 +48,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-ink-muted dark:text-[#6B7280] leading-relaxed">
-              An independent publishing initiative focused on discovering unique voices and helping new authors reach readers worldwide.
+              An independent studio publishing books, audio stories, apps, games and tools.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export function Footer() {
 
           {/* Apps */}
           <div>
-            <p className="editorial-label mb-4">Apps</p>
+            <p className="editorial-label mb-4">Apps &amp; Platforms</p>
             <nav className="flex flex-col gap-2.5">
               <a
                 href="https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT"
@@ -82,6 +82,23 @@ export function Footer() {
               >
                 Cozy Colony (Game)
               </Link>
+              {[
+                ["Audio Stories", "https://stories.iamristaf.in"],
+                ["Polls", "https://polls.iamristaf.in"],
+                ["Blogs", "https://blogs.iamristaf.in"],
+                ["Notes", "https://notes.iamristaf.in"],
+                ["Join Our Podcast", "https://podcast.iamristaf.in"],
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
               <Link
                 href="/browser-memory/pro"
                 className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
@@ -122,7 +139,7 @@ export function Footer() {
             <span className="text-xs font-sans">{theme === "light" ? "Dark Mode" : "Light Mode"}</span>
           </button>
           <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
-            Independent Publishing · Est. 2024
+            Independent Studio · Est. 2024
           </p>
         </div>
       </div>
