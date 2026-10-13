@@ -39,7 +39,7 @@ export const team: TeamMember[] = [
       twitter: "https://twitter.com/iamristaf",
         instagram: "https://instagram.com/iamristaf",
         linkedin: "https://linkedin.com/in/iamristaf",
-        // website: "https://iamristaf.xyz",
+        website: "https://portfolio.iamristaf.in",
     },
   },
 
