@@ -31,7 +31,7 @@ export const offerings: Offering[] = [
     description:
       "We write and publish books, and open our doors to new authors. Browse the catalogue or submit your own story.",
     cta: "Browse Books",
-    href: "/books",
+    href: "https://store.iamristaf.in",
     external: false,
   },
   {

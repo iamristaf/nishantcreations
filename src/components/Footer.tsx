@@ -57,7 +57,7 @@ export function Footer() {
             <p className="editorial-label mb-4">Navigation</p>
             <nav className="flex flex-col gap-2.5">
               <Link href="/" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Home</Link>
-              <Link href="/books" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Books</Link>
+              <Link href="https://store.iamristaf.in" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Books</Link>
               <Link href="/team" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Team</Link>
               <Link href="/submissions" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Submissions</Link>
               <Link href="/contact" className="text-sm text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors">Contact</Link>

@@ -11,7 +11,7 @@ export function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/books", label: "Books" },
+    { href: "https://store.iamristaf.in", label: "Books" },
     { href: "/team", label: "Team" },
     { href: "/submit", label: "Submit" },
     { href: "/contact", label: "Contact" },

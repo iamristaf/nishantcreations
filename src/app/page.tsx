@@ -36,7 +36,7 @@ export default function HomePage() {
                 Explore What We Do
                 <ArrowIcon size={14} />
               </a>
-              <Link href="/books" className="btn-secondary text-sm">
+              <Link href="https://store.iamristaf.in" className="btn-secondary text-sm">
                 Browse Our Books
               </Link>
             </div>
@@ -122,7 +122,7 @@ export default function HomePage() {
                   Explore every title we have published and find where to read it.
                 </p>
               </div>
-              <Link href="/books" className="btn-secondary text-xs py-2.5 px-4 w-fit mt-auto">
+              <Link href="https://store.iamristaf.in" className="btn-secondary text-xs py-2.5 px-4 w-fit mt-auto">
                 View Books
                 <ArrowIcon />
               </Link>
