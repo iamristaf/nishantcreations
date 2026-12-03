@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { LiveEvent, TicketTier } from "@/data/liveEvents";
+import type { CatalogItem } from "@/lib/catalog/store";
+
+type LiveEvent = CatalogItem<"events">;
+type TicketTier = LiveEvent["tiers"][number];
 
 declare global {
   interface Window {
@@ -29,7 +32,7 @@ function isTierAvailable(tier: TicketTier): boolean {
 export function TicketPurchaseForm({ event }: { event: LiveEvent }) {
   const router = useRouter();
 
-  const [selectedTier, setSelectedTier] = useState<"vip" | "normal" | null>(null);
+  const [selectedTier, setSelectedTier] = useState<TicketTier["id"] | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -153,15 +156,15 @@ export function TicketPurchaseForm({ event }: { event: LiveEvent }) {
               disabled={!available}
               className={`text-left border p-6 transition-all duration-200 ${
                 selected
-                  ? "border-ink dark:border-[#E8E6E1] bg-ink dark:bg-[#E8E6E1]"
+                  ? "border-ink dark:border-night-text bg-ink dark:bg-night-text"
                   : available
-                  ? "border-rule dark:border-[#1E1E1E] bg-white dark:bg-[#111111] hover:border-ink dark:hover:border-[#6B7280] cursor-pointer"
-                  : "border-rule dark:border-[#1E1E1E] bg-paper-soft dark:bg-[#0A0A0A] opacity-60 cursor-not-allowed"
+                  ? "border-rule dark:border-night-rule bg-white dark:bg-night-surface hover:border-ink dark:hover:border-night-muted cursor-pointer"
+                  : "border-rule dark:border-night-rule bg-paper-soft dark:bg-night opacity-60 cursor-not-allowed"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <span className={`text-xs font-sans font-medium tracking-widest uppercase ${
-                  selected ? "text-gray-400 dark:text-ink-muted" : "text-ink-light dark:text-[#4B5563]"
+                  selected ? "text-gray-400 dark:text-ink-muted" : "text-ink-light dark:text-night-subtle"
                 }`} style={{ letterSpacing: "0.12em" }}>
                   {t.label}
                 </span>
@@ -171,13 +174,13 @@ export function TicketPurchaseForm({ event }: { event: LiveEvent }) {
                   </span>
                 )}
               </div>
-              <p className={`font-serif text-2xl font-medium mb-2 ${
-                selected ? "text-white dark:text-ink" : "text-ink dark:text-[#E8E6E1]"
+              <p className={`font-sans text-2xl font-medium mb-2 ${
+                selected ? "text-white dark:text-ink" : "text-ink dark:text-night-text"
               }`}>
                 ₹{t.price}
               </p>
               <p className={`text-xs font-sans leading-relaxed ${
-                selected ? "text-gray-300 dark:text-ink-muted" : "text-ink-muted dark:text-[#6B7280]"
+                selected ? "text-gray-300 dark:text-ink-muted" : "text-ink-muted dark:text-night-muted"
               }`}>
                 {t.description}
               </p>
@@ -249,7 +252,7 @@ export function TicketPurchaseForm({ event }: { event: LiveEvent }) {
         )}
       </button>
 
-      <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans mt-4 max-w-md leading-relaxed">
+      <p className="text-xs text-ink-light dark:text-night-subtle font-sans mt-4 max-w-md leading-relaxed">
         Payment is processed securely by Razorpay. Your e-ticket with QR code will be shown immediately after payment. Save or screenshot it — it is required for entry at the venue.
       </p>
     </div>

@@ -1,22 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
+import { useForm, Controller, type UseFormRegisterReturn } from "react-hook-form";
+import type { z } from "zod/v3";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import emailjs from "emailjs-com";
+import { submitManuscript } from "@/app/account/requests/actions";
 import { submissionSchema, type SubmissionFormData } from "@/lib/submissionSchema";
-import { generateEmailHTML } from "@/lib/emailTemplate";
-
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "YOUR_TEMPLATE_ID";
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY";
-
-function generateSubmissionId(): string {
-  const timestamp = Date.now().toString(36).toUpperCase();
-  const random = Math.random().toString(36).substring(2, 6).toUpperCase();
-  return `NC-${timestamp}-${random}`;
-}
 
 interface FieldProps {
   label: string;
@@ -26,33 +16,40 @@ interface FieldProps {
 }
 
 function Field({ label, required, error, children }: FieldProps) {
+  const id = useId();
+  const errorId = error ? `${id}-error` : undefined;
+  const caption = <>{label} {required && <span aria-hidden="true" className="text-accent">*</span>}</>;
+  const message = error && <p className="error-text" id={errorId}>{error}</p>;
+
+  if (isValidElement<React.HTMLAttributes<HTMLElement>>(children) && typeof children.type === "string") {
+    return (
+      <div className="min-w-0">
+        <label className="form-label" htmlFor={id}>{caption}</label>
+        {cloneElement(children, { id, "aria-required": required, "aria-invalid": Boolean(error), "aria-describedby": errorId })}
+        {message}
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <label className="form-label">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
+    <fieldset className="min-w-0" aria-describedby={errorId}>
+      <legend className="form-label">{caption}</legend>
       {children}
-      {error && <p className="error-text">{error}</p>}
-    </div>
+      {message}
+    </fieldset>
   );
 }
 
 interface SectionProps {
-  number: string;
   title: string;
   children: React.ReactNode;
   first?: boolean;
 }
 
-function Section({ number, title, children, first }: SectionProps) {
+function Section({ title, children, first }: SectionProps) {
   return (
-    <div className={first ? "pt-2" : "border-t border-rule dark:border-[#1E1E1E] pt-10 mt-10"}>
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-8 h-8 bg-ink dark:bg-[#E8E6E1] flex items-center justify-center flex-shrink-0">
-          <span className="text-white dark:text-ink font-sans text-xs font-medium">{number}</span>
-        </div>
-        <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium">{title}</h2>
-      </div>
+    <div className={first ? "pt-2" : "border-t border-rule dark:border-night-rule pt-10 mt-10"}>
+      <h2 className="mb-6 text-2xl font-semibold">{title}</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">{children}</div>
     </div>
   );
@@ -62,42 +59,27 @@ function FullWidth({ children }: { children: React.ReactNode }) {
   return <div className="md:col-span-2">{children}</div>;
 }
 
-const RadioGroup = ({
+function RadioGroup({
+  registration,
   options,
-  value,
-  onChange,
-  error,
 }: {
+  registration: UseFormRegisterReturn;
   options: { value: string; label: string }[];
-  value: string;
-  onChange: (v: string) => void;
-  error?: string;
-}) => (
-  <div>
-    <div className="flex flex-wrap gap-3 mt-1">
-      {options.map((opt) => (
+}) {
+  return (
+    <div className="mt-1 flex flex-wrap gap-3">
+      {options.map((option) => (
         <label
-          key={opt.value}
-          className={`flex items-center gap-2.5 px-4 py-2.5 border cursor-pointer transition-colors duration-150 ${
-            value === opt.value
-              ? "border-ink bg-ink text-white dark:border-[#E8E6E1] dark:bg-[#E8E6E1] dark:text-ink"
-              : "border-rule dark:border-[#2A2A2A] bg-white dark:bg-[#111111] text-ink-muted dark:text-[#6B7280] hover:border-ink-muted dark:hover:border-[#6B7280]"
-          }`}
+          key={option.value}
+          className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-rule px-4 py-2.5 text-sm text-ink-muted focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent has-[:checked]:border-accent has-[:checked]:bg-paper-soft has-[:checked]:text-accent dark:border-night-rule dark:text-night-muted dark:has-[:checked]:bg-night-soft dark:has-[:checked]:text-accent"
         >
-          <input
-            type="radio"
-            value={opt.value}
-            checked={value === opt.value}
-            onChange={() => onChange(opt.value)}
-            className="sr-only"
-          />
-          <span className="text-sm font-sans">{opt.label}</span>
+          <input {...registration} type="radio" value={option.value} className="h-4 w-4 shrink-0 accent-accent" />
+          {option.label}
         </label>
       ))}
     </div>
-    {error && <p className="error-text mt-1">{error}</p>}
-  </div>
-);
+  );
+}
 
 const CheckboxGroup = ({
   options,
@@ -114,10 +96,10 @@ const CheckboxGroup = ({
       return (
         <label
           key={opt}
-          className={`flex items-center gap-2.5 px-4 py-2.5 border cursor-pointer transition-colors duration-150 ${
+          className={`flex items-center gap-2.5 min-h-11 px-4 py-2.5 rounded-full border cursor-pointer transition-colors duration-150 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${
             checked
-              ? "border-ink bg-ink text-white dark:border-[#E8E6E1] dark:bg-[#E8E6E1] dark:text-ink"
-              : "border-rule dark:border-[#2A2A2A] bg-white dark:bg-[#111111] text-ink-muted dark:text-[#6B7280] hover:border-ink-muted dark:hover:border-[#6B7280]"
+              ? "border-accent bg-paper-soft text-accent dark:bg-night-soft"
+              : "border-rule dark:border-night-rule bg-white dark:bg-night-surface text-ink-muted dark:text-night-muted hover:border-ink-muted dark:hover:border-night-muted"
           }`}
         >
           <input
@@ -127,7 +109,7 @@ const CheckboxGroup = ({
               if (checked) onChange(value.filter((v) => v !== opt));
               else onChange([...value, opt]);
             }}
-            className="sr-only"
+            className="h-4 w-4 shrink-0 accent-accent"
           />
           <span className="text-sm font-sans">{opt}</span>
         </label>
@@ -136,9 +118,12 @@ const CheckboxGroup = ({
   </div>
 );
 
-export function SubmissionForm() {
+export function SubmissionForm({ author }: { author: { name: string; email: string } }) {
   const router = useRouter();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [loading, setLoading] = useState(false);
+  const operation = useRef<string | null>(null);
   const [submitError, setSubmitError] = useState("");
 
   const {
@@ -147,9 +132,11 @@ export function SubmissionForm() {
     handleSubmit,
     watch,
     formState: { errors },
-  } = useForm<SubmissionFormData>({
+  } = useForm<z.input<typeof submissionSchema>, unknown, SubmissionFormData>({
     resolver: zodResolver(submissionSchema),
     defaultValues: {
+      fullName: author.name,
+      email: author.email,
       publishedBefore: undefined,
       publishingMethod: undefined,
       manuscriptCompleted: undefined,
@@ -169,38 +156,26 @@ export function SubmissionForm() {
   const onSubmit = async (data: SubmissionFormData): Promise<void> => {
     setLoading(true);
     setSubmitError("");
-    const submissionId = generateSubmissionId();
-    const emailHTML = generateEmailHTML(data, submissionId);
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          submission_id: submissionId,
-          author_name: data.fullName,
-          author_email: data.email,
-          story_title: data.storyTitle,
-          genre: data.genre,
-          one_line_pitch: data.oneLinePitch,
-          email_html: emailHTML,
-          to_email: "entrocomedy@gmail.com",
-          reply_to: data.email,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-      router.push("/submit/success");
-    } catch (err) {
-      console.error("EmailJS error:", err);
-      setSubmitError("There was an error sending your submission. Please try again or contact us directly.");
+      operation.current ??= crypto.randomUUID();
+      const result = await submitManuscript(data, operation.current);
+      if (!result.id) {
+        setSubmitError(result.error || "Your submission couldn’t be saved. Try again.");
+        return;
+      }
+      router.push(`/account/requests/manuscripts/${result.id}?received=1`);
+    } catch {
+      setSubmitError("Your submission couldn’t be saved. Try again.");
+    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate>
 
       {/* Section 1 */}
-      <Section number="01" title="Author Information" first>
+      <Section title="Author Information" first>
         <Field label="Full Name" required error={errors.fullName?.message}>
           <input {...register("fullName")} className="form-input" placeholder="Your full legal name" />
         </Field>
@@ -234,20 +209,12 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 2 */}
-      <Section number="02" title="Author Background">
+      <Section title="Author Background">
         <FullWidth>
           <Field label="Have you published a book before?" required error={errors.publishedBefore?.message}>
-            <Controller
-              name="publishedBefore"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.publishedBefore?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("publishedBefore")}
+              options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
             />
           </Field>
         </FullWidth>
@@ -262,20 +229,13 @@ export function SubmissionForm() {
             </Field>
             <FullWidth>
               <Field label="Publishing Method" error={errors.publishingMethod?.message}>
-                <Controller
-                  name="publishingMethod"
-                  control={control}
-                  render={({ field }) => (
-                    <RadioGroup
-                      options={[
-                        { value: "traditional", label: "Traditional" },
-                        { value: "self-published", label: "Self-Published" },
-                        { value: "both", label: "Both" },
-                      ]}
-                      value={field.value ?? ""}
-                      onChange={field.onChange}
-                    />
-                  )}
+                <RadioGroup
+                  registration={register("publishingMethod")}
+                  options={[
+                    { value: "traditional", label: "Traditional" },
+                    { value: "self-published", label: "Self-Published" },
+                    { value: "both", label: "Both" },
+                  ]}
                 />
               </Field>
             </FullWidth>
@@ -296,7 +256,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 3 */}
-      <Section number="03" title="Story Information">
+      <Section title="Story Information">
         <Field label="Story Title" required error={errors.storyTitle?.message}>
           <input {...register("storyTitle")} className="form-input" placeholder="The Title of Your Story" />
         </Field>
@@ -336,7 +296,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 4 */}
-      <Section number="04" title="Story Pitch">
+      <Section title="Story Pitch">
         <FullWidth>
           <Field label="One-Line Pitch" required error={errors.oneLinePitch?.message}>
             <input {...register("oneLinePitch")} className="form-input" placeholder="A single compelling sentence that captures your story's essence" />
@@ -370,7 +330,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 5 */}
-      <Section number="05" title="Story Content Details">
+      <Section title="Story Content Details">
         <Field label="Approximate Word Count" error={errors.approximateWordCount?.message}>
           <input {...register("approximateWordCount")} className="form-input" placeholder="65,000 words" />
         </Field>
@@ -384,17 +344,9 @@ export function SubmissionForm() {
         </Field>
         <FullWidth>
           <Field label="Is Manuscript Completed?" required error={errors.manuscriptCompleted?.message}>
-            <Controller
-              name="manuscriptCompleted"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.manuscriptCompleted?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("manuscriptCompleted")}
+              options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
             />
           </Field>
         </FullWidth>
@@ -410,7 +362,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 6 */}
-      <Section number="06" title="Main Characters">
+      <Section title="Main Characters">
         <Field label="Main Character Name" error={errors.mainCharacterName?.message}>
           <input {...register("mainCharacterName")} className="form-input" placeholder="Name of your protagonist" />
         </Field>
@@ -435,7 +387,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 7 */}
-      <Section number="07" title="World Building">
+      <Section title="World Building">
         <Field label="Story Setting" error={errors.storySetting?.message}>
           <input {...register("storySetting")} className="form-input" placeholder="City, country, planet, world name..." />
         </Field>
@@ -460,7 +412,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 8 */}
-      <Section number="08" title="Rights & Ownership">
+      <Section title="Rights & Ownership">
         <FullWidth>
           <div className="bg-amber-50 dark:bg-[#1A1400] border border-amber-200 dark:border-[#3D2E00] px-4 py-3 mb-2">
             <p className="text-xs text-amber-800 dark:text-amber-400 font-sans">All fields in this section are required.</p>
@@ -468,9 +420,9 @@ export function SubmissionForm() {
         </FullWidth>
         <FullWidth>
           <label className="flex items-start gap-3 cursor-pointer group">
-            <input type="checkbox" {...register("isOriginalWork")} className="mt-0.5 w-4 h-4 accent-ink dark:accent-[#E8E6E1] cursor-pointer" />
+            <input type="checkbox" {...register("isOriginalWork")} className="mt-0.5 w-4 h-4 accent-accent cursor-pointer" />
             <div>
-              <span className="text-sm font-sans text-ink dark:text-[#E8E6E1] group-hover:text-ink-muted dark:group-hover:text-[#6B7280] transition-colors">
+              <span className="text-sm font-sans text-ink dark:text-night-text group-hover:text-ink-muted dark:group-hover:text-night-muted transition-colors">
                 This is my original, unplagiarised work, written by me.
               </span>
               {errors.isOriginalWork && <p className="error-text">{errors.isOriginalWork.message}</p>}
@@ -479,65 +431,41 @@ export function SubmissionForm() {
         </FullWidth>
         <FullWidth>
           <Field label="Have you used AI to generate any portion of this story?" required error={errors.aiUsage?.message}>
-            <Controller
-              name="aiUsage"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[
-                    { value: "no", label: "No" },
-                    { value: "small", label: "Small Assistance" },
-                    { value: "significant", label: "Significant Assistance" },
-                  ]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.aiUsage?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("aiUsage")}
+              options={[
+                { value: "no", label: "No" },
+                { value: "small", label: "Small Assistance" },
+                { value: "significant", label: "Significant Assistance" },
+              ]}
             />
           </Field>
         </FullWidth>
         <FullWidth>
           <Field label="Has this story been published before?" required error={errors.publishedBefore2?.message}>
-            <Controller
-              name="publishedBefore2"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[
-                    { value: "no", label: "No" },
-                    { value: "yes-self", label: "Yes (Self-Published)" },
-                    { value: "yes-traditional", label: "Yes (Traditional)" },
-                  ]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.publishedBefore2?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("publishedBefore2")}
+              options={[
+                { value: "no", label: "No" },
+                { value: "yes-self", label: "Yes (Self-Published)" },
+                { value: "yes-traditional", label: "Yes (Traditional)" },
+              ]}
             />
           </Field>
         </FullWidth>
         <FullWidth>
           <Field label="Is this story currently under contract with any publisher?" required error={errors.currentlyUnderContract?.message}>
-            <Controller
-              name="currentlyUnderContract"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.currentlyUnderContract?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("currentlyUnderContract")}
+              options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
             />
           </Field>
         </FullWidth>
         <FullWidth>
           <label className="flex items-start gap-3 cursor-pointer group">
-            <input type="checkbox" {...register("ownsAllRights")} className="mt-0.5 w-4 h-4 accent-ink dark:accent-[#E8E6E1] cursor-pointer" />
+            <input type="checkbox" {...register("ownsAllRights")} className="mt-0.5 w-4 h-4 accent-accent cursor-pointer" />
             <div>
-              <span className="text-sm font-sans text-ink dark:text-[#E8E6E1] group-hover:text-ink-muted dark:group-hover:text-[#6B7280] transition-colors">
+              <span className="text-sm font-sans text-ink dark:text-night-text group-hover:text-ink-muted dark:group-hover:text-night-muted transition-colors">
                 I own all rights to this work and I am authorised to submit it for publishing consideration.
               </span>
               {errors.ownsAllRights && <p className="error-text">{errors.ownsAllRights.message}</p>}
@@ -547,7 +475,7 @@ export function SubmissionForm() {
       </Section>
 
       {/* Section 9 */}
-      <Section number="09" title="Publishing Interest">
+      <Section title="Publishing Interest">
         <FullWidth>
           <Field label="Interested In (select all that apply)">
             <Controller
@@ -565,40 +493,24 @@ export function SubmissionForm() {
         </FullWidth>
         <FullWidth>
           <Field label="Are you willing to work with editors?" required error={errors.willingToWorkWithEditors?.message}>
-            <Controller
-              name="willingToWorkWithEditors"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.willingToWorkWithEditors?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("willingToWorkWithEditors")}
+              options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
             />
           </Field>
         </FullWidth>
         <FullWidth>
           <Field label="Are you willing to revise the manuscript if requested?" required error={errors.willingToRevise?.message}>
-            <Controller
-              name="willingToRevise"
-              control={control}
-              render={({ field }) => (
-                <RadioGroup
-                  options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
-                  value={field.value ?? ""}
-                  onChange={field.onChange}
-                  error={errors.willingToRevise?.message}
-                />
-              )}
+            <RadioGroup
+              registration={register("willingToRevise")}
+              options={[{ value: "yes", label: "Yes" }, { value: "no", label: "No" }]}
             />
           </Field>
         </FullWidth>
       </Section>
 
       {/* Section 10 */}
-      <Section number="10" title="Final Questions">
+      <Section title="Final Questions">
         <FullWidth>
           <Field label="Why do you want your book published through Nishant Creations?" required error={errors.whyNishantCreations?.message}>
             <textarea {...register("whyNishantCreations")} className="form-textarea" rows={5} placeholder="Tell us why you chose us and what this opportunity means to you..." />
@@ -614,18 +526,18 @@ export function SubmissionForm() {
       {/* Error */}
       {submitError && (
         <div className="mt-8 border border-red-200 dark:border-red-900 bg-red-50 dark:bg-[#1A0000] px-5 py-4">
-          <p className="text-sm text-red-700 dark:text-red-400 font-sans">{submitError}</p>
+          <p role="alert" className="text-sm text-red-700 dark:text-red-400 font-sans">{submitError}</p>
         </div>
       )}
 
       {/* Submit */}
-      <div className="mt-12 pt-8 border-t border-rule dark:border-[#1E1E1E]">
-        <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans mb-6 leading-relaxed max-w-lg">
-          By submitting this form, you confirm that all information provided is accurate and truthful. Nishant Creations will only contact you if your submission is shortlisted.
+      <div className="mt-12 pt-8 border-t border-rule dark:border-night-rule">
+        <p className="text-xs text-ink-muted dark:text-night-muted font-sans mb-6 leading-relaxed max-w-lg">
+          By submitting this form, you confirm that all information provided is accurate and truthful. Review updates and replies appear in your account.
         </p>
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !ready}
           className="btn-primary py-4 px-10 disabled:opacity-60 disabled:cursor-not-allowed text-sm"
         >
           {loading ? (

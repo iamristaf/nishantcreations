@@ -64,9 +64,9 @@ export function ContestTimeline({
   if (!mounted) {
     return (
       <div className="mb-14">
-        <p className="editorial-label mb-4">Contest Timeline</p>
-        <div className="section-rule mb-6" />
-        <div className="h-32 bg-paper-soft dark:bg-[#111111] border border-rule dark:border-[#1E1E1E] animate-pulse" />
+        <p className="eyebrow mb-4">Contest Timeline</p>
+
+        <div className="h-32 bg-paper-soft dark:bg-night-surface border border-rule dark:border-night-rule animate-pulse" />
       </div>
     );
   }
@@ -81,7 +81,7 @@ export function ContestTimeline({
   return (
     <div className="mb-14">
       <div className="flex items-center justify-between mb-4">
-        <p className="editorial-label">Contest Timeline</p>
+        <p className="eyebrow">Contest Timeline</p>
         {currentIndex >= 0 && (
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
@@ -91,14 +91,14 @@ export function ContestTimeline({
           </div>
         )}
       </div>
-      <div className="section-rule mb-6" />
+
 
       {/* Desktop: horizontal progress bar */}
       <div className="hidden md:block">
         <div className="relative mb-3">
-          <div className="h-1 bg-rule dark:bg-[#1E1E1E] rounded-full overflow-hidden">
+          <div className="h-1 bg-rule dark:bg-night-rule rounded-full overflow-hidden">
             <div
-              className="h-full bg-ink dark:bg-[#E8E6E1] rounded-full transition-all duration-700 ease-out"
+              className="h-full bg-ink dark:bg-night-text rounded-full transition-all duration-700 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -110,10 +110,10 @@ export function ContestTimeline({
               <div
                 className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-colors duration-300 ${
                   state === "done"
-                    ? "bg-ink dark:bg-[#E8E6E1] border-ink dark:border-[#E8E6E1] text-white dark:text-ink"
+                    ? "bg-ink dark:bg-night-text border-ink dark:border-night-text text-white dark:text-ink"
                     : state === "current"
-                    ? "bg-white dark:bg-[#0A0A0A] border-ink dark:border-[#E8E6E1] text-ink dark:text-[#E8E6E1] ring-4 ring-ink/10 dark:ring-[#E8E6E1]/10"
-                    : "bg-white dark:bg-[#0A0A0A] border-rule dark:border-[#2A2A2A] text-ink-light dark:text-[#4B5563]"
+                    ? "bg-white dark:bg-night border-ink dark:border-night-text text-ink dark:text-night-text ring-4 ring-ink/10 dark:ring-night-text/10"
+                    : "bg-white dark:bg-night border-rule dark:border-night-rule text-ink-light dark:text-night-subtle"
                 }`}
               >
                 {state === "done" ? (
@@ -128,15 +128,15 @@ export function ContestTimeline({
                 <p
                   className={`text-xs font-sans font-medium leading-tight mb-1 ${
                     state === "current"
-                      ? "text-ink dark:text-[#E8E6E1]"
+                      ? "text-ink dark:text-night-text"
                       : state === "done"
-                      ? "text-ink-muted dark:text-[#6B7280]"
-                      : "text-ink-light dark:text-[#4B5563]"
+                      ? "text-ink-muted dark:text-night-muted"
+                      : "text-ink-light dark:text-night-subtle"
                   }`}
                 >
                   {phase.label}
                 </p>
-                <p className="text-[10px] text-ink-light dark:text-[#4B5563] font-sans">
+                <p className="text-[10px] text-ink-light dark:text-night-subtle font-sans">
                   {formatDate(phase.startDate)} – {formatDate(phase.endDate)}
                 </p>
               </div>
@@ -153,10 +153,10 @@ export function ContestTimeline({
               <div
                 className={`w-6 h-6 rounded-full flex items-center justify-center border-2 flex-shrink-0 transition-colors duration-300 ${
                   state === "done"
-                    ? "bg-ink dark:bg-[#E8E6E1] border-ink dark:border-[#E8E6E1] text-white dark:text-ink"
+                    ? "bg-ink dark:bg-night-text border-ink dark:border-night-text text-white dark:text-ink"
                     : state === "current"
-                    ? "bg-white dark:bg-[#0A0A0A] border-ink dark:border-[#E8E6E1] text-ink dark:text-[#E8E6E1] ring-4 ring-ink/10 dark:ring-[#E8E6E1]/10"
-                    : "bg-white dark:bg-[#0A0A0A] border-rule dark:border-[#2A2A2A] text-ink-light dark:text-[#4B5563]"
+                    ? "bg-white dark:bg-night border-ink dark:border-night-text text-ink dark:text-night-text ring-4 ring-ink/10 dark:ring-night-text/10"
+                    : "bg-white dark:bg-night border-rule dark:border-night-rule text-ink-light dark:text-night-subtle"
                 }`}
               >
                 {state === "done" ? (
@@ -168,7 +168,7 @@ export function ContestTimeline({
               {i < states.length - 1 && (
                 <div
                   className={`w-px flex-1 my-1 ${
-                    state === "done" ? "bg-ink dark:bg-[#E8E6E1]" : "bg-rule dark:bg-[#1E1E1E]"
+                    state === "done" ? "bg-ink dark:bg-night-text" : "bg-rule dark:bg-night-rule"
                   }`}
                   style={{ minHeight: "28px" }}
                 />
@@ -178,10 +178,10 @@ export function ContestTimeline({
               <p
                 className={`text-sm font-sans font-medium mb-1 ${
                   state === "current"
-                    ? "text-ink dark:text-[#E8E6E1]"
+                    ? "text-ink dark:text-night-text"
                     : state === "done"
-                    ? "text-ink-muted dark:text-[#6B7280]"
-                    : "text-ink-light dark:text-[#4B5563]"
+                    ? "text-ink-muted dark:text-night-muted"
+                    : "text-ink-light dark:text-night-subtle"
                 }`}
               >
                 {phase.label}
@@ -189,7 +189,7 @@ export function ContestTimeline({
                   <span className="ml-2 text-[10px] text-green-600 dark:text-green-500 font-medium">● Now</span>
                 )}
               </p>
-              <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
+              <p className="text-xs text-ink-light dark:text-night-subtle font-sans">
                 {formatDate(phase.startDate)} – {formatDate(phase.endDate)}
               </p>
             </div>

@@ -44,12 +44,12 @@ export default function VerifyPage() {
   if (!unlocked) {
     return (
       <div className="max-w-sm mx-auto px-6 py-24 flex flex-col items-center">
-        <p className="editorial-label mb-4 text-center">Staff Access Only</p>
-        <div className="section-rule mb-6 mx-auto" />
-        <h1 className="font-serif text-3xl text-ink dark:text-[#E8E6E1] font-medium text-center mb-3">
+        <p className="eyebrow mb-4 text-center">Staff Access Only</p>
+
+        <h1 className="font-sans text-3xl text-ink dark:text-night-text font-medium text-center mb-3">
           Ticket Verification
         </h1>
-        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans text-center mb-10 leading-relaxed">
+        <p className="text-sm text-ink-muted dark:text-night-muted font-sans text-center mb-10 leading-relaxed">
           Enter the staff PIN to access the QR scanner.
         </p>
 
@@ -89,20 +89,20 @@ export default function VerifyPage() {
   return (
     <div className="max-w-xl mx-auto px-6 py-16">
       <div className="mb-10">
-        <p className="editorial-label mb-4">RISTAF FEST 2027 — Staff</p>
-        <div className="section-rule mb-6" />
-        <h1 className="font-serif text-3xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
+        <p className="eyebrow mb-4">RISTAF FEST 2027 — Staff</p>
+
+        <h1 className="font-sans text-3xl text-ink dark:text-night-text font-medium mb-3">
           Ticket Scanner
         </h1>
-        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed">
+        <p className="text-sm text-ink-muted dark:text-night-muted font-sans leading-relaxed">
           Point the camera at a ticket QR code. Green means valid — allow entry. Red means deny entry.
         </p>
       </div>
 
       <QRScanner pin={enteredPin} />
 
-      <div className="mt-10 border-t border-rule dark:border-[#1E1E1E] pt-6">
-        <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans leading-relaxed">
+      <div className="mt-10 border-t border-rule dark:border-night-rule pt-6">
+        <p className="text-xs text-ink-light dark:text-night-subtle font-sans leading-relaxed">
           Each QR can only be scanned once. For manual verification, ask the attendee for their Payment ID and check it in Supabase.
         </p>
       </div>

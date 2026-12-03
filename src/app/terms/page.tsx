@@ -39,36 +39,37 @@ const sections = [
 export default function TermsPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-20">
-      <p className="editorial-label mb-4">Legal</p>
-      <div className="section-rule mb-6" />
-      <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink dark:text-[#E8E6E1] leading-tight mb-4">
-        Terms & Conditions
-      </h1>
-      <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans mb-12">
-        Last updated: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
-      </p>
+      <header className="page-banner">
+        <p className="eyebrow mb-4">Legal</p>
+        <h1 className="font-sans text-4xl md:text-5xl font-semibold text-ink dark:text-night-text leading-tight mb-4">
+          Terms & Conditions
+        </h1>
+        <p className="text-sm text-ink-muted dark:text-night-muted font-sans">
+          Last updated: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+        </p>
+      </header>
 
       <div className="space-y-10">
         {sections.map((section, i) => (
-          <div key={i} className="border-t border-rule dark:border-[#1E1E1E] pt-8">
-            <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium mb-4">
+          <div key={i} className="border-t border-rule dark:border-night-rule pt-8">
+            <h2 className="font-sans text-xl text-ink dark:text-night-text font-medium mb-4">
               {section.title}
             </h2>
-            <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed whitespace-pre-line">
+            <p className="text-base text-ink-muted dark:text-night-muted leading-relaxed whitespace-pre-line">
               {section.content}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="border-t border-rule dark:border-[#1E1E1E] mt-12 pt-8">
-        <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans">
+      <div className="border-t border-rule dark:border-night-rule mt-12 pt-8">
+        <p className="text-xs text-ink-light dark:text-night-subtle font-sans">
           Nishant Creations · nishanttcreations@gmail.com ·{" "}
           <a
             href="https://iamristaf.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-ink dark:hover:text-[#E8E6E1] transition-colors"
+            className="underline underline-offset-2 hover:text-ink dark:hover:text-night-text transition-colors"
           >
             iamristaf.in
           </a>

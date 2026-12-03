@@ -1,54 +1,52 @@
-import type { Metadata } from "next";
-import { SubmissionForm } from "@/components/SubmissionForm";
+import Link from "next/link";
+import { getContent } from "@/lib/content/server";
+import { siteMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Submissions",
-  description:
-    "Submit your story to Nishant Creations. We review every submission personally — selected stories are published for free with full copyright retained by you.",
-};
+export async function generateMetadata() {
+  const { submissions: page } = await getContent("pages");
+  return siteMetadata(page.title, page.description, "/submissions");
+}
 
-export default function SubmitStoryPage() {
+export default async function ForAuthorsPage() {
+  const { submissions: page } = await getContent("pages");
   return (
-    <div className="max-w-4xl mx-auto px-6 py-16">
-
-      {/* Page Header */}
-      <div className="mb-12 pb-10 border-b border-rule dark:border-[#1E1E1E]">
-        <p className="editorial-label mb-4">Free Publishing</p>
-        <div className="section-rule mb-6" />
-        <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink dark:text-[#E8E6E1] leading-tight mb-5">
-          Submit Your Story
-        </h1>
-        <div className="max-w-2xl">
-          <p className="text-base text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed mb-4">
-            Submit your novel, poem, book, or short story. Our team reviews every submission personally — no automated filters, no algorithmic gatekeeping.
-          </p>
-          <p className="text-base text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed mb-4">
-            Selected stories are published for free through Nishant Creations, with full copyright retained by you.
-          </p>
-          <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans leading-relaxed border-l-2 border-rule dark:border-[#2A2A2A] pl-4">
-            If your story is shortlisted, you will receive an email from our team. If you do not hear from us within{" "}
-            <strong className="text-ink dark:text-[#E8E6E1] font-medium">20 days</strong>, please consider your submission unsuccessful for this cycle.
-          </p>
+    <div className="studio-container studio-content">
+      <header className="studio-page-heading">
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
+        <div className="studio-actions">
+          <Link href="/submit/form" className="btn-primary" prefetch={false}>Start a submission</Link>
+          <Link href="/account/requests/manuscripts" className="btn-secondary" prefetch={false}>Check my submissions</Link>
         </div>
+      </header>
 
-        {/* Highlights */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-rule dark:bg-[#1E1E1E] mt-10">
-          {[
-            { value: "Free", label: "Publishing Cost" },
-            { value: "100%", label: "Your Copyright" },
-            { value: "20 days", label: "Response Time" },
-            { value: "Personal", label: "Every Review" },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-white dark:bg-[#0A0A0A] px-6 py-5">
-              <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium">{stat.value}</p>
-              <p className="text-xs editorial-label mt-1">{stat.label}</p>
-            </div>
-          ))}
+      <div className="studio-detail-layout">
+        <div>
+          <section className="studio-detail-section">
+            <h2>What we publish</h2>
+            <p>Send us an original novel, short story, poem, or book proposal you own the rights to. The form asks whether the work is complete, has been published before, or is under contract so the editorial team can assess it in context.</p>
+          </section>
+          <section className="studio-detail-section">
+            <h2>What to prepare</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-ink-muted dark:text-night-muted">
+              <li>Your author name, contact details, and any relevant writing experience.</li>
+              <li>The title, genre, audience, language, and approximate word count.</li>
+              <li>A one-line pitch and a synopsis that covers the beginning, middle, and end.</li>
+              <li>Details about your characters, setting, and what makes the story distinctive.</li>
+              <li>Information about your rights, publication history, and interest in working with an editor.</li>
+            </ul>
+          </section>
+          <section className="studio-detail-section">
+            <h2>How editorial review works</h2>
+            <p>Sign in before starting so the studio can attach your entry to your account. After you submit, open your manuscript history to see its review status and any editorial replies. The team may ask for more material if your work is shortlisted.</p>
+          </section>
         </div>
+        <aside className="studio-related" aria-labelledby="submission-review">
+          <h2 id="submission-review">{page.reviewTitle}</h2>
+          <p className="text-sm text-ink-muted dark:text-night-muted">{page.reviewText}</p>
+          <Link href="/explore/publishing" className="mt-4 inline-block">About our publishing programme</Link>
+        </aside>
       </div>
-
-      {/* Form */}
-      <SubmissionForm />
     </div>
   );
 }

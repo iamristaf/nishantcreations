@@ -1,36 +1,82 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { ContentValue } from "@/lib/content/definitions";
+import { AccountNav, UserBell } from "@/components/auth/AccountControls";
+import { useTheme } from "@/components/ThemeProvider";
 
-export function TopBar() {
+export function TopBar({ site }: { site: ContentValue<"site"> }) {
+  const pathname = usePathname();
+  const { theme, toggle } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  const nextTheme = theme === "dark" ? "light" : "dark";
+
   return (
-    <header className="w-full bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-xl sticky top-0 z-40 border-b border-rule/60 dark:border-[#1E1E1E] transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/logo.png"
-            alt="Nishant Creations Logo"
-            width={32}
-            height={32}
-            className="h-8 w-8 object-contain dark:invert"
-            priority
-          />
-          <span className="font-serif text-base font-semibold text-ink dark:text-[#E8E6E1] tracking-tight">
-            Nishant Creations
-          </span>
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <div className="studio-container site-header-inner">
+        <Link href="/" className="site-brand" onClick={pathname === "/" ? () => setMenuOpen(false) : undefined}>
+          <Image src={site.logo} className="site-brand-mark" alt="" width={34} height={34} priority />
+          <span>{site.name}</span>
         </Link>
-        <a
-          href="https://stories.iamristaf.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 border border-rule dark:border-[#2A2A2A] text-ink-muted dark:text-[#6B7280] hover:text-ink dark:hover:text-[#E8E6E1] hover:border-ink dark:hover:border-[#6B7280] text-xs font-sans transition-colors duration-200"
-        >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="11" r="3" /><path d="M12 1a10 10 0 100 20M12 1a10 10 0 000 20" /><path d="M12 14v7M9 21h6" />
-          </svg>
-          Audio Stories
-        </a>
+        <nav id="primary-navigation" aria-label="Main navigation" className="site-navigation" data-open={menuOpen}>
+          {site.navigation.map(({ href, label }) => {
+            const current = href === pathname;
+            const active = current || pathname.startsWith(`${href}/`) ||
+              (href === "/explore" && /^\/(cozy-colony|browser-memory)(\/|$)/.test(pathname));
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                data-active={active}
+                aria-current={current ? "page" : undefined}
+                onClick={current ? () => setMenuOpen(false) : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <AccountNav onClick={() => setMenuOpen(false)} />
+        </nav>
+        <div className="site-header-actions">
+          <UserBell />
+          <button
+            type="button"
+            className="site-icon-button"
+            onClick={toggle}
+            aria-label={`Switch to ${nextTheme} mode`}
+            title={`Switch to ${nextTheme} mode`}
+          >
+            {theme === "dark" ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+          </button>
+          <button
+            ref={menuButton}
+            type="button"
+            className="site-icon-button site-menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     </header>
   );

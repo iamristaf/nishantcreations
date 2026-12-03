@@ -84,7 +84,7 @@ export function ConcertRegistrationForm({
       {error && (
         <p className="text-xs text-red-500 font-sans mt-2">{error}</p>
       )}
-      <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans mt-3 leading-relaxed">
+      <p className="text-xs text-ink-light dark:text-night-subtle font-sans mt-3 leading-relaxed">
         Use the same email you will join the YouTube Live stream with. Your name and masked email will be shown publicly in the attendee list below.
       </p>
     </form>

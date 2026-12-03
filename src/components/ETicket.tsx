@@ -85,12 +85,12 @@ export function ETicket({ ticket, rawToken }: { ticket: Ticket; rawToken: string
   };
 
   return (
-    <div className="border border-ink dark:border-[#E8E6E1] overflow-hidden">
-      <div className="bg-ink dark:bg-[#E8E6E1] p-8">
+    <div className="border border-ink dark:border-night-text overflow-hidden">
+      <div className="bg-ink dark:bg-night-text p-8">
         <p className="text-xs font-sans font-medium tracking-widest uppercase text-gray-400 dark:text-ink-muted mb-2" style={{ letterSpacing: "0.16em" }}>
           E-Ticket · Nishant Creations
         </p>
-        <h2 className="font-serif text-3xl text-white dark:text-ink font-medium mb-1">RISTAF FEST</h2>
+        <h2 className="font-sans text-3xl text-white dark:text-ink font-medium mb-1">RISTAF FEST</h2>
         <p className="text-sm text-gray-300 dark:text-ink-muted font-sans">KRB Cineplex · Bahadurgarh · 5 August 2027</p>
         <div className="inline-block mt-4 bg-white dark:bg-ink px-4 py-1.5">
           <span className="text-ink dark:text-white font-sans text-xs font-bold tracking-widest uppercase">
@@ -110,18 +110,18 @@ export function ETicket({ ticket, rawToken }: { ticket: Ticket; rawToken: string
             { label: "Issued", value: formatDateTime(ticket.created_at) },
           ].map(({ label, value }) => (
             <div key={label}>
-              <p className="editorial-label mb-1">{label}</p>
-              <p className="text-sm font-sans text-ink dark:text-[#E8E6E1] font-medium break-all">{value}</p>
+              <p className="eyebrow mb-1">{label}</p>
+              <p className="text-sm font-sans text-ink dark:text-night-text font-medium break-all">{value}</p>
             </div>
           ))}
           <div>
-            <p className="editorial-label mb-1">Ticket ID</p>
-            <p className="text-[10px] font-mono text-ink-light dark:text-[#4B5563] break-all">{ticket.id}</p>
+            <p className="eyebrow mb-1">Ticket ID</p>
+            <p className="text-[10px] font-mono text-ink-light dark:text-night-subtle break-all">{ticket.id}</p>
           </div>
         </div>
 
         <div className="flex flex-col items-center gap-3 flex-shrink-0">
-          <div className="w-[160px] h-[160px] bg-white border border-rule dark:border-[#2A2A2A] flex items-center justify-center overflow-hidden">
+          <div className="w-[160px] h-[160px] bg-white border border-rule dark:border-night-rule flex items-center justify-center overflow-hidden">
             {qrPayload ? (
               <canvas ref={canvasRef} />
             ) : (
@@ -131,18 +131,18 @@ export function ETicket({ ticket, rawToken }: { ticket: Ticket; rawToken: string
             )}
           </div>
           {qrReady && (
-            <p className="text-[10px] font-sans text-ink-light dark:text-[#4B5563] text-center">Scan at venue for entry</p>
+            <p className="text-[10px] font-sans text-ink-light dark:text-night-subtle text-center">Scan at venue for entry</p>
           )}
         </div>
       </div>
 
-      <div className="border-t border-rule dark:border-[#1E1E1E] bg-paper-soft dark:bg-[#111111] px-8 py-4">
-        <p className="text-xs font-sans text-ink-muted dark:text-[#6B7280] leading-relaxed">
+      <div className="border-t border-rule dark:border-night-rule bg-paper-soft dark:bg-night-surface px-8 py-4">
+        <p className="text-xs font-sans text-ink-muted dark:text-night-muted leading-relaxed">
           Present this ticket at venue. QR is scanned once for entry. Do not share — each QR can only be used once.
         </p>
       </div>
 
-      <div className="border-t border-rule dark:border-[#1E1E1E] px-8 py-5">
+      <div className="border-t border-rule dark:border-night-rule px-8 py-5">
         <button onClick={handleDownload} disabled={downloading} className="btn-primary text-sm py-3 px-6 disabled:opacity-60">
           {downloading ? "Preparing..." : "Download / Print Ticket"}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

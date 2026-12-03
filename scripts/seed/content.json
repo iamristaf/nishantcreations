@@ -1,0 +1,891 @@
+{
+  "books": [
+    {
+      "id": "oversea-1",
+      "title": "OverSea: The Salt Rule",
+      "author": "Nishant",
+      "coverImage": "/books/oversea.jpg",
+      "genre": "Dark Romance",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "There is an underwater realm which hides many secret and wars inside it.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://www.amazon.in/OverSea-Salt-Rule-SeaWorld-Book-ebook/dp/B0HHJSF511"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details?id=qnAIEgAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "whispers-1",
+      "title": "Whispers: The Burning Mark",
+      "author": "Nishant",
+      "coverImage": "/books/Whispers.png",
+      "genre": "Thriller/ Mystery/ Suspense",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "A story of a boy named Aren who saves his realms.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://www.amazon.in/Whispers-Burning-Mark-Nishant-ebook/dp/B0H6KNC71K/"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_Whispers?id=5wbuEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "undersea-1",
+      "title": "UnderSea: The Salt Throne",
+      "author": "Nishant",
+      "coverImage": "/books/undersea.png",
+      "genre": "Dark Romance",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "There is an underwater realm which hides many secret and wars inside it.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://www.amazon.in/UnderSea-Salt-Throne-Nishant-ebook/dp/B0H5924BVF"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/Nishant_UnderSea?id=YsnmEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "bhoot-bhaiya-2",
+      "title": "Bhoot Bhaiya 2",
+      "author": "Nishant, Riya Singh",
+      "coverImage": "/books/BB2.jpg",
+      "genre": "Horror",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "A story of a youtuber who stucked in a tree while ghost hunting.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://www.amazon.in/dp/B0HDTG1GMG"
+        },
+        {
+          "platform": "Google Play",
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "id": "bhoot-bhaiya",
+      "title": "Bhoot Bhaiya",
+      "author": "Nishant, Riya Singh",
+      "coverImage": "/books/bb.jpg",
+      "genre": "Horror",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "A story of a youtuber who stucked in a tree while ghost hunting.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0GSMDLYFG"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_Bhoot_Bhaiya?id=LyDJEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "the-chamber-of-the-murk",
+      "title": "The Chamber of the Murk",
+      "author": "Nishant Creations",
+      "coverImage": "/books/tcotm.jpg",
+      "genre": "Mystery / Suspense",
+      "language": "English",
+      "publishedYear": 2025,
+      "shortDescription": "A psycho is wondering in town Dreadmoor for his next victim. Part 1 out of 3",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/us/dualbookshelf.marketplacelink/B0FVM9912R"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_The_Chamber_of_The_Murk?id=bOydEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "her-last-gift-to-me",
+      "title": "Her Last Gift to Me",
+      "author": "Nishant Creations",
+      "coverImage": "/books/HLGTM.jpg",
+      "genre": "Romance / Drama",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "Two couples story, where they both fight for their love and fulfill their duties.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0GGZYY3ZG"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_Her_Last_Gift_to_Me?id=QjWxEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "shukran",
+      "title": "Shukran",
+      "author": "Nishant Creations",
+      "coverImage": "/books/Shukran.png",
+      "genre": "Thriller",
+      "language": "English",
+      "publishedYear": 2026,
+      "shortDescription": "A thrilling tale of two brothers where they both fight each other and fulfills their duty requirements.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0GBGGVLSM"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_SHUKRAN?id=6WylEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "morph",
+      "title": "Morph",
+      "author": "Nishant Creations",
+      "coverImage": "/books/2.jpeg",
+      "genre": "Mystery / Thriller",
+      "language": "English",
+      "publishedYear": 2025,
+      "shortDescription": "Second part of the series Earth Escape Universe.",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0G4R4SGKT"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_Morph?id=huydEQAAQBAJ"
+        }
+      ]
+    },
+    {
+      "id": "who-killed-dad",
+      "title": "Who Killed Dad?",
+      "author": "Nishant Creations",
+      "coverImage": "/books/1.jpg",
+      "genre": "Mystery / Thriller",
+      "language": "English",
+      "publishedYear": 2024,
+      "shortDescription": "First part of the series Earth Escape Universe. ",
+      "buyLinks": [
+        {
+          "platform": "Nishant Creations App",
+          "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT",
+          "isAppDownload": true
+        },
+        {
+          "platform": "Amazon",
+          "url": "https://kdp.amazon.com/amazon-dp-action/in/dualbookshelf.marketplacelink/B0DCSK7734"
+        },
+        {
+          "platform": "Google Play",
+          "url": "https://play.google.com/store/books/details/NISHANT_Who_Killed_Dad?id=5queEQAAQBAJ"
+        }
+      ]
+    }
+  ],
+  "offerings": [
+    {
+      "slug": "publishing",
+      "path": "/explore/publishing",
+      "group": "Reading & listening",
+      "title": "Books & Publishing",
+      "description": "Browse books from Nishant Creations or submit your manuscript to our independent publishing team.",
+      "actions": [
+        {
+          "label": "Visit the bookstore",
+          "href": "https://store.iamristaf.in"
+        },
+        {
+          "label": "Submit a manuscript",
+          "href": "/submissions"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Find your next read",
+          "body": "Our catalogue includes mystery, romance, horror, and more. Visit the bookstore for cover art, descriptions, and links to the platforms that carry each title."
+        },
+        {
+          "title": "Publish with us",
+          "body": "Send us a novel, poem, book, or short story through our submission form. Our team reads submissions personally. We publish selected work for free, and authors keep their copyright."
+        }
+      ]
+    },
+    {
+      "slug": "audio-stories",
+      "path": "/explore/audio-stories",
+      "group": "Reading & listening",
+      "title": "Audio Stories",
+      "description": "Listen to free narrated stories from the Nishant Creations studio.",
+      "actions": [
+        {
+          "label": "Go to Audio Stories",
+          "href": "https://stories.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pick a story and press play",
+          "body": "The Audio Stories site brings together the studio’s narrated fiction. Browse the available stories there and choose one to listen to directly in your browser."
+        },
+        {
+          "title": "Discover more from the studio",
+          "body": "If you prefer reading, our book catalogue is a separate way to explore the stories we publish. For conversations with guests, visit our podcast page."
+        }
+      ]
+    },
+    {
+      "slug": "blog",
+      "path": "/explore/blog",
+      "group": "Reading & listening",
+      "title": "Studio Blog",
+      "description": "Read essays, updates, and behind-the-scenes notes from the people at Nishant Creations.",
+      "actions": [
+        {
+          "label": "Read the blog",
+          "href": "https://blogs.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "See what we’re working on",
+          "body": "The blog is where the studio writes about the work that goes into publishing books and making software. Visit the blog to read the latest posts and browse earlier entries."
+        }
+      ]
+    },
+    {
+      "slug": "android-app",
+      "path": "/explore/android-app",
+      "group": "Apps & games",
+      "title": "Nishant Creations App",
+      "description": "Find the Nishant Creations book catalogue in one Android app.",
+      "actions": [
+        {
+          "label": "Download the Android APK",
+          "href": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT"
+        },
+        {
+          "label": "Browse the bookstore",
+          "href": "https://store.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Explore the catalogue on Android",
+          "body": "Use the app to discover books published by Nishant Creations and keep the catalogue handy on your phone. The download link opens the APK hosted on Google Drive."
+        },
+        {
+          "title": "Browse from any device",
+          "body": "The web bookstore lists our titles and where to read them. It works in your browser if you are on a desktop or prefer to browse without installing the app."
+        }
+      ]
+    },
+    {
+      "slug": "browser-memory",
+      "path": "/explore/browser-memory",
+      "group": "Apps & games",
+      "title": "Browser Memory",
+      "description": "A privacy-first browser extension that helps you revisit and organize your browsing activity.",
+      "actions": [
+        {
+          "label": "See Browser Memory Pro",
+          "href": "/browser-memory/pro"
+        },
+        {
+          "label": "Read the privacy policy",
+          "href": "/privacy#browser-memory"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Find your way back to useful pages",
+          "body": "Browser Memory keeps a timeline of your browsing activity on your device. Use it to retrace a research session or find a page you visited earlier."
+        },
+        {
+          "title": "Organize longer projects with Pro",
+          "body": "Pro adds unlimited history, collections, projects, notes, tags, session snapshots, analytics, and exports. It is a one-time purchase. Your browsing activity stays on your device with either edition."
+        }
+      ]
+    },
+    {
+      "slug": "cozy-colony",
+      "path": "/cozy-colony",
+      "group": "Apps & games",
+      "title": "Cozy Colony",
+      "description": "Build and grow a small colony at your own pace in this relaxing city-builder.",
+      "actions": [
+        {
+          "label": "Play Cozy Colony",
+          "href": "https://cozycolony.iamristaf.in"
+        },
+        {
+          "label": "Read the privacy policy",
+          "href": "/cozy-colony/privacy"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Build at your own pace",
+          "body": "Place buildings, roads, and trees and grow the colony with no end screen. Return whenever you like to manage and upgrade what you have built."
+        },
+        {
+          "title": "Make room for different ideas",
+          "body": "Create up to three colonies with separate progress. The game saves progress on your device, and the Android version works offline."
+        }
+      ]
+    },
+    {
+      "slug": "polls",
+      "path": "/explore/polls",
+      "group": "Community",
+      "title": "Book & Creator Polls",
+      "description": "Vote for the books, covers, stories, and authors you want to recognise.",
+      "actions": [
+        {
+          "label": "Open the polls",
+          "href": "https://polls.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "See what’s on the ballot",
+          "body": "The polls platform lists the votes you can take part in. Awards categories include Book of the Year, Best Cover of the Year, Best Author, and Best Story."
+        }
+      ]
+    },
+    {
+      "slug": "notes",
+      "path": "/explore/notes",
+      "group": "Community",
+      "title": "Notes Sharing",
+      "description": "Find, upload, and share study notes on a platform built for students.",
+      "actions": [
+        {
+          "label": "Go to Notes Sharing",
+          "href": "https://notes.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Find notes for your next study session",
+          "body": "Browse the notes platform to see what others have shared. If you have study material of your own, you can contribute it through the same site."
+        }
+      ]
+    },
+    {
+      "slug": "podcast",
+      "path": "/explore/podcast",
+      "group": "Community",
+      "title": "Join Our Podcast",
+      "description": "Apply to be a guest on an upcoming Nishant Creations podcast episode.",
+      "actions": [
+        {
+          "label": "Open the podcast guest form",
+          "href": "https://podcast.iamristaf.in"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Apply as a guest",
+          "body": "Use the guest form to introduce yourself and tell us why you would like to be on the show. The form is the starting point for anyone interested in joining an upcoming episode."
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "slug": "iamristaf",
+      "path": "/products/iamristaf",
+      "group": "Apps & games",
+      "title": "IAMRISTAF",
+      "description": "Browse work and updates from Nishant, the creator behind IAMRISTAF.",
+      "actions": [
+        {
+          "label": "Read the privacy policy",
+          "href": "/iamristaf/privacy"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Creator updates",
+          "body": "IAMRISTAF brings together the creator’s posts and published work. Visitors can browse content and send suggestions from the app."
+        }
+      ]
+    },
+    {
+      "slug": "nc-calculator",
+      "path": "/products/nc-calculator",
+      "group": "Apps & games",
+      "title": "NC Calculator",
+      "description": "A calculator for everyday arithmetic and working through more detailed questions.",
+      "actions": [
+        {
+          "label": "Read the privacy policy",
+          "href": "/nccalculator/privacy"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Calculation and question tools",
+          "body": "Use the calculator for everyday maths, or use the app’s Scan and Ask tools to bring a question into the calculator."
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "id": "nishant",
+      "name": "Nishant",
+      "role": "Founder & Author",
+      "bio": "Writer, lyricist, and developer behind Nishant Creations, N Language, AcadeX.",
+      "profileImage": "/team/me.png",
+      "socials": {
+        "twitter": "https://twitter.com/iamristaf",
+        "instagram": "https://instagram.com/iamristaf",
+        "linkedin": "https://linkedin.com/in/iamristaf",
+        "website": "https://portfolio.iamristaf.in"
+      }
+    },
+    {
+      "id": "riya-singh",
+      "name": "Riya Singh",
+      "role": "Author",
+      "bio": "Author & Story Partner of Nishant Creations. She is a passionate storyteller. Recent Books: Bhoot Bhaiya, Bhoot Bhaiya 2",
+      "profileImage": "/team/riya.png",
+      "socials": {
+        "twitter": "https://twitter.com/RiyaDSingh_",
+        "instagram": "https://instagram.com/riya_dsingh_",
+        "linkedin": "https://linkedin.com/in/riya-singh-8a849a383"
+      }
+    },
+    {
+      "id": "bhumi-mehta",
+      "name": "Bhumi Mehta",
+      "role": "Cover Designer",
+      "bio": "Cover Designer of Bhoot Bhaiya, Bhoot Bhaiya 2",
+      "profileImage": "/team/bhumi.png",
+      "socials": {
+        "instagram": "https://instagram.com/artistic_mehta"
+      }
+    },
+    {
+      "id": "ruhvaani",
+      "name": "Ruhvaani",
+      "role": "Illustrator",
+      "bio": "Illustrator for Nishant Creations. She is a passionate artist. Recent Works: Bhoot Bhaiya, Bhoot Bhaiya 2",
+      "socials": {
+        "instagram": "https://instagram.com/ruhvaani"
+      }
+    },
+    {
+      "id": "kanishka-rangra",
+      "name": "Kanishka Rangra",
+      "role": "Cover Designer",
+      "bio": "Cover Designed for Nishant Creations. She is a passionate artist. Recent Works: Whispers: The Burning Mark",
+      "socials": {
+        "twitter": "https://x.com/gungun187702"
+      }
+    }
+  ],
+  "partners": [
+    {
+      "name": "Amazon",
+      "logo": "/partners/amazon.png",
+      "url": "https://amazon.com"
+    },
+    {
+      "name": "Google Play",
+      "logo": "/partners/google-play.png",
+      "url": "https://play.google.com/store/books"
+    },
+    {
+      "name": "Kindle",
+      "logo": "/partners/kindle.png",
+      "url": "https://kdp.amazon.com"
+    },
+    {
+      "name": "Rakuten Kobo",
+      "logo": "/partners/kobo.png",
+      "url": "https://kobo.com"
+    },
+    {
+      "name": "Everand",
+      "logo": "/partners/everand.png",
+      "url": "https://everand.com"
+    },
+    {
+      "name": "Bookshop.org",
+      "logo": "/partners/bookshop.png",
+      "url": "https://bookshop.org"
+    },
+    {
+      "name": "Smashwords",
+      "logo": "/partners/smashwords.png",
+      "url": "https://smashwords.com"
+    },
+    {
+      "name": "Fable",
+      "logo": "/partners/fable.png",
+      "url": "https://fable.co"
+    },
+    {
+      "name": "Nishant Creations App",
+      "logo": "/partners/nc-app.png",
+      "url": "https://drive.google.com/uc?export=download&id=1uipYkVUy7kE56-uANdDDC8QEZnAxP5sT"
+    },
+    {
+      "name": "OverDrive",
+      "logo": "/partners/overdrive.png",
+      "url": "https://overdrive.com"
+    },
+    {
+      "name": "Hoopla",
+      "logo": "/partners/hoopla.png",
+      "url": "https://hoopladigital.com"
+    }
+  ],
+  "singletons": {
+    "site": {
+      "name": "Nishant Creations",
+      "logo": "/logo.png",
+      "tagline": "Independent publishing and software since 2024.",
+      "navigation": [
+        {
+          "href": "/explore",
+          "label": "Explore"
+        },
+        {
+          "href": "/submissions",
+          "label": "For authors"
+        },
+        {
+          "href": "/concerts",
+          "label": "Events"
+        },
+        {
+          "href": "/team",
+          "label": "About"
+        },
+        {
+          "href": "/contact",
+          "label": "Contact"
+        }
+      ],
+      "footer": [
+        {
+          "title": "Explore",
+          "links": [
+            {
+              "href": "/explore",
+              "label": "All projects"
+            },
+            {
+              "href": "https://store.iamristaf.in",
+              "label": "Bookstore"
+            },
+            {
+              "href": "/submissions",
+              "label": "Manuscript submissions"
+            },
+            {
+              "href": "/concerts",
+              "label": "Events"
+            }
+          ]
+        },
+        {
+          "title": "Studio",
+          "links": [
+            {
+              "href": "/team",
+              "label": "Our team"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            },
+            {
+              "href": "/terms",
+              "label": "Terms & conditions"
+            }
+          ]
+        },
+        {
+          "title": "Privacy",
+          "links": [
+            {
+              "href": "/privacy",
+              "label": "Publishing & Browser Memory"
+            },
+            {
+              "href": "/cozy-colony/privacy",
+              "label": "Cozy Colony"
+            },
+            {
+              "href": "/iamristaf/privacy",
+              "label": "iamristaf"
+            },
+            {
+              "href": "/nccalculator/privacy",
+              "label": "NC Calculator"
+            }
+          ]
+        }
+      ]
+    },
+    "home": {
+      "kicker": "Independent publisher & software studio",
+      "title": "Books, stories, and software.",
+      "description": "We publish books, produce audio stories, and build apps and games. If you’re writing a story of your own, you can send it to our publishing team.",
+      "actions": [
+        {
+          "label": "Explore our work",
+          "href": "/explore"
+        },
+        {
+          "label": "For authors",
+          "href": "/submissions"
+        }
+      ],
+      "catalogueLabel": "From our catalogue",
+      "catalogueLink": {
+        "href": "https://store.iamristaf.in",
+        "label": "Visit the bookstore"
+      },
+      "offeringsTitle": "What we do",
+      "sections": [
+        {
+          "title": "Publish your work",
+          "body": "We personally review manuscripts and publish selected work for free. You keep your copyright.",
+          "links": [
+            {
+              "href": "/submissions",
+              "label": "Read the submission guidelines"
+            }
+          ]
+        },
+        {
+          "title": "Events and reader awards",
+          "body": "Find upcoming studio events, or vote for the books and creators you want to recognise.",
+          "links": [
+            {
+              "href": "/concerts",
+              "label": "View events"
+            },
+            {
+              "href": "/explore/polls",
+              "label": "Explore reader polls"
+            }
+          ]
+        }
+      ],
+      "blocks": {
+        "stats": {
+          "enabled": true
+        },
+        "featuredBooks": {
+          "enabled": true,
+          "eyebrow": "Bookshelf",
+          "title": "Stories to get lost in",
+          "count": 6
+        },
+        "events": {
+          "enabled": true,
+          "eyebrow": "Live events",
+          "title": "Happening soon"
+        },
+        "steps": {
+          "enabled": true,
+          "eyebrow": "For authors",
+          "title": "From manuscript to bookshelf",
+          "items": [
+            {
+              "title": "Share your story",
+              "text": "Fill in our short submission form with your pitch and synopsis. It takes about ten minutes."
+            },
+            {
+              "title": "We review it",
+              "text": "Our editors read every submission. Track the status from your account and message us while it’s in review."
+            },
+            {
+              "title": "Publish together",
+              "text": "Shortlisted authors work with our team on editing, covers and distribution to reading platforms."
+            }
+          ]
+        },
+        "team": {
+          "enabled": true,
+          "eyebrow": "The people",
+          "title": "Meet the studio"
+        },
+        "cta": {
+          "enabled": true,
+          "title": "Have a story waiting to be told?",
+          "text": "Create a free account, send us your manuscript, and follow its progress every step of the way.",
+          "primaryLabel": "Submit your story",
+          "primaryHref": "/submit/form",
+          "secondaryLabel": "Talk to us",
+          "secondaryHref": "/contact"
+        }
+      }
+    },
+    "pages": {
+      "explore": {
+        "title": "Explore the studio",
+        "description": "Find a book to read, a story to listen to, or a tool to use. Every project has its own page with details and links."
+      },
+      "team": {
+        "title": "About the studio",
+        "description": "Nishant Creations started as an independent publisher. Today our team publishes books, produces audio stories, and builds apps, games, and tools."
+      },
+      "contact": {
+        "title": "Contact us",
+        "description": "Get in touch with the Nishant Creations team.",
+        "email": "nishanttcreations@gmail.com",
+        "emailTitle": "General enquiries",
+        "emailIntro": "For questions about the studio, publishing, or working together, email us at:",
+        "replyText": "We usually reply within 3 to 5 business days.",
+        "submissionsTitle": "Manuscript submissions",
+        "submissionsText": "Send manuscripts through our submission form. Our team reviews submissions and publishes selected work for free."
+      },
+      "submissions": {
+        "title": "Submit your story",
+        "description": "We accept novels, poems, books, and short stories. Our team reviews submissions personally. If we select your work, we publish it for free and you keep your copyright.",
+        "reviewTitle": "After you submit",
+        "reviewText": "Check your manuscript history for review updates. If you don’t hear from us within 20 days, your submission hasn’t been selected for this cycle."
+      },
+      "concerts": {
+        "title": "Concerts & events",
+        "description": "Find upcoming live events and online streams. See each event for registration and ticket details."
+      },
+      "browserMemory": {
+        "title": "Browser Memory Pro",
+        "description": "One-time payment. Your browsing activity stays on your device either way — Pro only changes what you can do with the data already living there.",
+        "intro": "Lifetime · no subscription",
+        "features": [
+          "Unlimited history (free tier keeps 30 days / 5,000 activities)",
+          "Rename activities into something you'll actually recognize later",
+          "Notes & tags on any activity",
+          "Pin important activities so they're never auto-cleaned",
+          "Collections — folders like Research, Development, Writing",
+          "Projects — group everything from one research thread",
+          "Session restore & activity snapshots",
+          "Advanced filters and full analytics breakdown",
+          "Export to CSV, JSON, or Markdown"
+        ],
+        "activation": "Already have a key? Open Browser Memory → Settings → Upgrade to Pro, and activate it there directly — no need to come back here."
+      }
+    }
+  },
+  "events": [
+    {
+      "slug": "ristaf-fest",
+      "type": "online",
+      "title": "RISTAF FEST",
+      "description": "Coming on YouTube Live.",
+      "longDescription": "RISTAF FEST is Nishant Creations' first online streaming event, broadcast live on YouTube. Register your email below to secure your spot — your registration email must match the account you use to join the YouTube Live stream.",
+      "date": "2026-08-05T12:30:00+05:30",
+      "status": "upcoming",
+      "platformLabel": "YouTube Live",
+      "requiresRegistration": true,
+      "tiers": []
+    },
+    {
+      "slug": "ristaf-fest-2027",
+      "type": "live",
+      "title": "RISTAF FEST",
+      "subtitle": "The First Live Edition",
+      "description": "RISTAF FEST goes live. An in-person event at KRB Cineplex, Bahadurgarh.",
+      "longDescription": "After the success of RISTAF FEST online, we are bringing it to the real world. Join us at KRB Cineplex, Bahadurgarh for an evening of stories, music, and everything Nishant Creations. Limited seats available.",
+      "date": "2027-08-05T00:00:00+05:30",
+      "status": "upcoming",
+      "venue": "KRB Cineplex",
+      "city": "Bahadurgarh, Haryana",
+      "requiresRegistration": false,
+      "tiers": [
+        {
+          "id": "vip",
+          "label": "VIP",
+          "price": 499,
+          "description": "Priority seating, exclusive access, and a Nishant Creations gift pack.",
+          "availableFrom": "2026-01-01T00:00:00+05:30"
+        },
+        {
+          "id": "normal",
+          "label": "General Admission",
+          "price": 199,
+          "description": "Standard entry to the event.",
+          "availableFrom": "2027-01-01T00:00:00+05:30"
+        }
+      ]
+    }
+  ]
+}

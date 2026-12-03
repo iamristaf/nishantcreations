@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
-import { team } from "@/data/team";
+import { getContent } from "@/lib/content/server";
+import { siteMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Our Team",
-  description: "Meet the authors, cover designers, illustrators, and editors behind Nishant Creations.",
-};
+export async function generateMetadata() {
+  const { team: page } = await getContent("pages");
+  return siteMetadata(page.title, page.description, "/team");
+}
 
 function ProfilePlaceholder({ name }: { name: string }) {
   const initials = name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2);
   return (
-    <div className="w-full h-full bg-paper-soft dark:bg-[#1A1A1A] flex items-center justify-center">
-      <span className="font-serif text-3xl text-ink-muted dark:text-[#4B5563] font-medium">{initials}</span>
+    <div className="w-full h-full bg-paper-soft dark:bg-night-soft flex items-center justify-center">
+      <span className="font-sans text-3xl text-ink-muted dark:text-night-subtle font-medium">{initials}</span>
     </div>
   );
 }
@@ -49,80 +50,78 @@ function WebsiteIcon() {
   );
 }
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const { team: page } = await getContent("pages");
+  const team = await getContent("team");
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16">
-      <div className="mb-14 pb-10 border-b border-rule dark:border-[#1E1E1E]">
-        <p className="editorial-label mb-4">The People</p>
-        <div className="section-rule mb-6" />
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <h1 className="font-serif text-4xl md:text-5xl font-medium text-ink dark:text-[#E8E6E1] leading-tight">
-            Our Team
-          </h1>
-          <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-sm leading-relaxed">
-            The authors, designers, illustrators, and editors who make Nishant Creations possible.
-          </p>
-        </div>
-      </div>
+    <div className="studio-container studio-content">
+      <header className="studio-page-heading">
+        <h1>{page.title}</h1>
+        <p>
+          {page.description}
+        </p>
+        <Link href="/explore" className="studio-text-link mt-4 inline-block">Explore our work</Link>
+      </header>
+      <h2 className="studio-section-title">Our team</h2>
 
       {team.length === 0 ? (
-        <div className="flex flex-col items-center text-center py-24 border border-rule dark:border-[#1E1E1E]">
-          <p className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium mb-2">
+        <div className="flex flex-col items-center text-center py-24 border border-rule dark:border-night-rule">
+          <p className="font-sans text-xl text-ink dark:text-night-text font-medium mb-2">
             Team profiles coming soon
           </p>
-          <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans">
+          <p className="text-sm text-ink-muted dark:text-night-muted font-sans">
             We are putting together our team page. Check back soon.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
           {team.map((member) => (
-            <div key={member.id} className="border border-rule dark:border-[#1E1E1E] bg-white dark:bg-[#111111] flex flex-col">
-              <div className="relative w-full aspect-square bg-paper-soft dark:bg-[#1A1A1A] border-b border-rule dark:border-[#1E1E1E] overflow-hidden">
+            <div key={member.id} className="grid grid-cols-[4rem_1fr] gap-4 sm:grid-cols-[5rem_1fr] sm:gap-5 py-6 border-t border-rule dark:border-night-rule">
+              <div className="relative w-full self-start aspect-square rounded-lg bg-paper-soft dark:bg-night-soft overflow-hidden">
                 {member.profileImage ? (
                   <Image
                     src={member.profileImage}
                     alt={member.name}
                     fill
                     className="object-cover object-top"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 639px) 64px, 80px"
                   />
                 ) : (
                   <ProfilePlaceholder name={member.name} />
                 )}
               </div>
 
-              <div className="p-6 flex flex-col flex-1">
-                <div className="mb-4">
-                  <p className="editorial-label mb-2">{member.role}</p>
-                  <h2 className="font-serif text-xl font-medium text-ink dark:text-[#E8E6E1] leading-tight">
+              <div className="min-w-0">
+                <div className="mb-2">
+                  <p className="eyebrow mb-2">{member.role}</p>
+                  <h3 className="text-xl font-semibold leading-tight">
                     {member.name}
-                  </h2>
+                  </h3>
                 </div>
                 {member.bio && (
-                  <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans font-light leading-relaxed mb-6">
+                  <p className="text-sm text-ink-muted dark:text-night-muted font-sans leading-relaxed mb-4">
                     {member.bio}
                   </p>
                 )}
                 {member.socials && (
-                  <div className="mt-auto flex items-center gap-3 pt-4 border-t border-rule dark:border-[#1E1E1E]">
+                  <div className="flex items-center gap-4">
                     {member.socials.twitter && (
-                      <a href={member.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Twitter">
+                      <a href={member.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-night-subtle hover:text-ink dark:hover:text-night-text transition-colors" aria-label="Twitter">
                         <TwitterIcon />
                       </a>
                     )}
                     {member.socials.instagram && (
-                      <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Instagram">
+                      <a href={member.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-night-subtle hover:text-ink dark:hover:text-night-text transition-colors" aria-label="Instagram">
                         <InstagramIcon />
                       </a>
                     )}
                     {member.socials.linkedin && (
-                      <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="LinkedIn">
+                      <a href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-night-subtle hover:text-ink dark:hover:text-night-text transition-colors" aria-label="LinkedIn">
                         <LinkedInIcon />
                       </a>
                     )}
                     {member.socials.website && (
-                      <a href={member.socials.website} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-[#4B5563] hover:text-ink dark:hover:text-[#E8E6E1] transition-colors" aria-label="Website">
+                      <a href={member.socials.website} target="_blank" rel="noopener noreferrer" className="text-ink-light dark:text-night-subtle hover:text-ink dark:hover:text-night-text transition-colors" aria-label="Website">
                         <WebsiteIcon />
                       </a>
                     )}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
+import type { z } from "zod/v3";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import emailjs from "emailjs-com";
@@ -62,8 +63,8 @@ const RadioGroup = ({
           key={opt.value}
           className={`flex items-center gap-2.5 px-4 py-2.5 border cursor-pointer transition-colors duration-150 ${
             value === opt.value
-              ? "border-ink bg-ink text-white dark:border-[#E8E6E1] dark:bg-[#E8E6E1] dark:text-ink"
-              : "border-rule dark:border-[#2A2A2A] bg-white dark:bg-[#111111] text-ink-muted dark:text-[#6B7280] hover:border-ink-muted dark:hover:border-[#6B7280]"
+              ? "border-ink bg-ink text-white dark:border-night-text dark:bg-night-text dark:text-ink"
+              : "border-rule dark:border-night-rule bg-white dark:bg-night-surface text-ink-muted dark:text-night-muted hover:border-ink-muted dark:hover:border-night-muted"
           }`}
         >
           <input
@@ -116,7 +117,7 @@ export function ABCWSubmissionForm() {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<ABCWSubmissionFormData>({
+  } = useForm<z.input<typeof abcwSubmissionSchema>, unknown, ABCWSubmissionFormData>({
     resolver: zodResolver(abcwSubmissionSchema),
     defaultValues: {
       isOriginalWork: false,
@@ -198,10 +199,10 @@ export function ABCWSubmissionForm() {
       {/* Entrant Information */}
       <div className="pt-2">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-8 bg-ink dark:bg-[#E8E6E1] flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 bg-ink dark:bg-night-text flex items-center justify-center flex-shrink-0">
             <span className="text-white dark:text-ink font-sans text-xs font-medium">01</span>
           </div>
-          <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium">Entrant Information</h2>
+          <h2 className="font-sans text-xl text-ink dark:text-night-text font-medium">Entrant Information</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Field label="Full Name" required error={errors.fullName?.message}>
@@ -229,12 +230,12 @@ export function ABCWSubmissionForm() {
       </div>
 
       {/* Entry Details */}
-      <div className="border-t border-rule dark:border-[#1E1E1E] pt-10 mt-10">
+      <div className="border-t border-rule dark:border-night-rule pt-10 mt-10">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-8 bg-ink dark:bg-[#E8E6E1] flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 bg-ink dark:bg-night-text flex items-center justify-center flex-shrink-0">
             <span className="text-white dark:text-ink font-sans text-xs font-medium">02</span>
           </div>
-          <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium">Entry Details</h2>
+          <h2 className="font-sans text-xl text-ink dark:text-night-text font-medium">Entry Details</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Field label="Category" required error={errors.category?.message}>
@@ -280,14 +281,14 @@ export function ABCWSubmissionForm() {
                   ? "border-green-400 dark:border-green-700 bg-green-50 dark:bg-[#0A1A0A]"
                   : uploadState === "error"
                   ? "border-red-300 dark:border-red-900 bg-red-50 dark:bg-[#1A0000]"
-                  : "border-rule dark:border-[#2A2A2A] bg-paper-soft dark:bg-[#111111] hover:border-ink-muted dark:hover:border-[#6B7280]"
+                  : "border-rule dark:border-night-rule bg-paper-soft dark:bg-night-surface hover:border-ink-muted dark:hover:border-night-muted"
               }`}
             >
               <div
                 className={`w-10 h-10 flex items-center justify-center flex-shrink-0 ${
                   uploadState === "done"
                     ? "text-green-600 dark:text-green-500"
-                    : "text-ink-muted dark:text-[#6B7280]"
+                    : "text-ink-muted dark:text-night-muted"
                 }`}
               >
                 {uploadState === "done" ? <FileCheckIcon /> : <UploadIcon />}
@@ -295,16 +296,16 @@ export function ABCWSubmissionForm() {
               <div className="flex-1">
                 {uploadState === "idle" && (
                   <>
-                    <p className="text-sm font-sans font-medium text-ink dark:text-[#E8E6E1]">
+                    <p className="text-sm font-sans font-medium text-ink dark:text-night-text">
                       Click to upload your file
                     </p>
-                    <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans mt-0.5">
+                    <p className="text-xs text-ink-muted dark:text-night-muted font-sans mt-0.5">
                       PDF, DOC, or DOCX — up to 10MB
                     </p>
                   </>
                 )}
                 {uploadState === "uploading" && (
-                  <p className="text-sm font-sans font-medium text-ink dark:text-[#E8E6E1]">
+                  <p className="text-sm font-sans font-medium text-ink dark:text-night-text">
                     Uploading...
                   </p>
                 )}
@@ -313,7 +314,7 @@ export function ABCWSubmissionForm() {
                     <p className="text-sm font-sans font-medium text-green-700 dark:text-green-400">
                       {uploadedFileName}
                     </p>
-                    <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans mt-0.5">
+                    <p className="text-xs text-ink-muted dark:text-night-muted font-sans mt-0.5">
                       Uploaded successfully — click to replace
                     </p>
                   </>
@@ -323,7 +324,7 @@ export function ABCWSubmissionForm() {
                     <p className="text-sm font-sans font-medium text-red-700 dark:text-red-400">
                       {uploadError}
                     </p>
-                    <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans mt-0.5">
+                    <p className="text-xs text-ink-muted dark:text-night-muted font-sans mt-0.5">
                       Click to try again
                     </p>
                   </>
@@ -338,12 +339,12 @@ export function ABCWSubmissionForm() {
       </div>
 
       {/* Originality & Rights */}
-      <div className="border-t border-rule dark:border-[#1E1E1E] pt-10 mt-10">
+      <div className="border-t border-rule dark:border-night-rule pt-10 mt-10">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-8 bg-ink dark:bg-[#E8E6E1] flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 bg-ink dark:bg-night-text flex items-center justify-center flex-shrink-0">
             <span className="text-white dark:text-ink font-sans text-xs font-medium">03</span>
           </div>
-          <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium">Originality & Rights</h2>
+          <h2 className="font-sans text-xl text-ink dark:text-night-text font-medium">Originality & Rights</h2>
         </div>
 
         <div className="flex flex-col gap-5">
@@ -354,7 +355,7 @@ export function ABCWSubmissionForm() {
               className="mt-0.5 w-4 h-4 accent-ink dark:accent-[#E8E6E1] cursor-pointer"
             />
             <div>
-              <span className="text-sm font-sans text-ink dark:text-[#E8E6E1] group-hover:text-ink-muted dark:group-hover:text-[#6B7280] transition-colors">
+              <span className="text-sm font-sans text-ink dark:text-night-text group-hover:text-ink-muted dark:group-hover:text-night-muted transition-colors">
                 This is my original, unpublished work, written by me.
               </span>
               {errors.isOriginalWork && <p className="error-text">{errors.isOriginalWork.message}</p>}
@@ -368,7 +369,7 @@ export function ABCWSubmissionForm() {
               className="mt-0.5 w-4 h-4 accent-ink dark:accent-[#E8E6E1] cursor-pointer"
             />
             <div>
-              <span className="text-sm font-sans text-ink dark:text-[#E8E6E1] group-hover:text-ink-muted dark:group-hover:text-[#6B7280] transition-colors">
+              <span className="text-sm font-sans text-ink dark:text-night-text group-hover:text-ink-muted dark:group-hover:text-night-muted transition-colors">
                 I agree to the ABCW contest rules and prize terms.
               </span>
               {errors.agreesToRules && <p className="error-text">{errors.agreesToRules.message}</p>}
@@ -397,12 +398,12 @@ export function ABCWSubmissionForm() {
       </div>
 
       {/* Prize Preference */}
-      <div className="border-t border-rule dark:border-[#1E1E1E] pt-10 mt-10">
+      <div className="border-t border-rule dark:border-night-rule pt-10 mt-10">
         <div className="flex items-center gap-4 mb-8">
-          <div className="w-8 h-8 bg-ink dark:bg-[#E8E6E1] flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 bg-ink dark:bg-night-text flex items-center justify-center flex-shrink-0">
             <span className="text-white dark:text-ink font-sans text-xs font-medium">04</span>
           </div>
-          <h2 className="font-serif text-xl text-ink dark:text-[#E8E6E1] font-medium">Prize Preference</h2>
+          <h2 className="font-sans text-xl text-ink dark:text-night-text font-medium">Prize Preference</h2>
         </div>
 
         <Field
@@ -436,8 +437,8 @@ export function ABCWSubmissionForm() {
       )}
 
       {/* Submit */}
-      <div className="mt-12 pt-8 border-t border-rule dark:border-[#1E1E1E]">
-        <p className="text-xs text-ink-muted dark:text-[#6B7280] font-sans mb-6 leading-relaxed max-w-lg">
+      <div className="mt-12 pt-8 border-t border-rule dark:border-night-rule">
+        <p className="text-xs text-ink-muted dark:text-night-muted font-sans mb-6 leading-relaxed max-w-lg">
           By submitting this entry, you confirm that all information provided is accurate and that you agree to the ABCW contest rules. Nishant Creations will contact you only if your entry is shortlisted or wins.
         </p>
         <button
@@ -463,7 +464,7 @@ export function ABCWSubmissionForm() {
           )}
         </button>
         {uploadState !== "done" && (
-          <p className="text-xs text-ink-light dark:text-[#4B5563] font-sans mt-3">
+          <p className="text-xs text-ink-light dark:text-night-subtle font-sans mt-3">
             Upload your entry file above to enable submission.
           </p>
         )}

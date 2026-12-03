@@ -141,7 +141,7 @@ export function QRScanner({ pin }: { pin: string }) {
   return (
     <div className="flex flex-col items-center gap-6">
       {/* Camera viewport */}
-      <div className="relative w-full max-w-sm aspect-square border-2 border-ink dark:border-[#E8E6E1] bg-black overflow-hidden rounded-sm">
+      <div className="relative w-full max-w-sm aspect-square border-2 border-ink dark:border-night-text bg-black overflow-hidden rounded-sm">
         <video
           ref={videoRef}
           className="w-full h-full object-cover"
@@ -166,8 +166,8 @@ export function QRScanner({ pin }: { pin: string }) {
         )}
 
         {!cameraActive && (
-          <div className="absolute inset-0 flex items-center justify-center bg-paper-soft dark:bg-[#111111]">
-            <p className="text-sm font-sans text-ink-muted dark:text-[#6B7280] text-center px-4">
+          <div className="absolute inset-0 flex items-center justify-center bg-paper-soft dark:bg-night-surface">
+            <p className="text-sm font-sans text-ink-muted dark:text-night-muted text-center px-4">
               {loading ? "Starting camera..." : "Camera not active"}
             </p>
           </div>
@@ -206,7 +206,7 @@ export function QRScanner({ pin }: { pin: string }) {
       )}
 
       {verifying && (
-        <div className="flex items-center gap-3 text-sm font-sans text-ink-muted dark:text-[#6B7280]">
+        <div className="flex items-center gap-3 text-sm font-sans text-ink-muted dark:text-night-muted">
           <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
@@ -234,7 +234,7 @@ export function QRScanner({ pin }: { pin: string }) {
                 </svg>
               )}
             </div>
-            <p className={`font-serif text-xl font-medium ${result.valid ? "text-green-800 dark:text-green-400" : "text-red-800 dark:text-red-400"}`}>
+            <p className={`font-sans text-xl font-medium ${result.valid ? "text-green-800 dark:text-green-400" : "text-red-800 dark:text-red-400"}`}>
               {result.valid ? "Entry Granted" : "Entry Denied"}
             </p>
           </div>
@@ -243,20 +243,20 @@ export function QRScanner({ pin }: { pin: string }) {
             <div className="flex flex-col gap-2 mb-4">
               <div>
                 <p className="text-[10px] text-ink-light uppercase tracking-wider">Name</p>
-                <p className="text-sm font-sans font-medium text-ink dark:text-[#E8E6E1]">{result.ticket.name}</p>
+                <p className="text-sm font-sans font-medium text-ink dark:text-night-text">{result.ticket.name}</p>
               </div>
               <div>
                 <p className="text-[10px] text-ink-light uppercase tracking-wider">Ticket Type</p>
-                <p className="text-sm font-sans font-medium text-ink dark:text-[#E8E6E1] uppercase">{result.ticket.type}</p>
+                <p className="text-sm font-sans font-medium text-ink dark:text-night-text uppercase">{result.ticket.type}</p>
               </div>
               <div>
                 <p className="text-[10px] text-ink-light uppercase tracking-wider">Mobile</p>
-                <p className="text-sm font-sans font-medium text-ink dark:text-[#E8E6E1]">{result.ticket.phone}</p>
+                <p className="text-sm font-sans font-medium text-ink dark:text-night-text">{result.ticket.phone}</p>
               </div>
               {result.ticket.payment_id && (
                 <div>
                   <p className="text-[10px] text-ink-light uppercase tracking-wider">Payment ID</p>
-                  <p className="text-xs font-sans text-ink-muted dark:text-[#6B7280]">{result.ticket.payment_id}</p>
+                  <p className="text-xs font-sans text-ink-muted dark:text-night-muted">{result.ticket.payment_id}</p>
                 </div>
               )}
             </div>

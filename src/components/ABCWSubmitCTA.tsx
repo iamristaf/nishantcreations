@@ -23,10 +23,10 @@ export function ABCWSubmitCTA({ submissionUrl }: { submissionUrl: string }) {
   if (formOpen) {
     return (
       <>
-        <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
+        <p className="font-sans text-2xl text-ink dark:text-night-text font-medium mb-3">
           Ready to enter ABCW?
         </p>
-        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-6">
+        <p className="text-sm text-ink-muted dark:text-night-muted font-sans max-w-md mx-auto leading-relaxed mb-6">
           The entry form is open now. Fill it out and upload your writing to compete in this contest.
         </p>
         <Link href={submissionUrl} className="btn-primary text-sm">
@@ -41,10 +41,10 @@ export function ABCWSubmitCTA({ submissionUrl }: { submissionUrl: string }) {
 
   return (
     <>
-      <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-3">
+      <p className="font-sans text-2xl text-ink dark:text-night-text font-medium mb-3">
         Submissions open 17 July 2026.
       </p>
-      <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans max-w-md mx-auto leading-relaxed mb-6">
+      <p className="text-sm text-ink-muted dark:text-night-muted font-sans max-w-md mx-auto leading-relaxed mb-6">
         The entry form will unlock automatically on 17 July 2026. Browse the contest details and prepare your writing in the meantime.
       </p>
       <Link href={submissionUrl} className="btn-secondary text-sm">

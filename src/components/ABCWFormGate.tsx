@@ -48,10 +48,10 @@ export function ABCWFormGate() {
   // SSR skeleton — renders nothing interactive until client mounts
   if (!mounted) {
     return (
-      <div className="border border-rule dark:border-[#1E1E1E] bg-paper-soft dark:bg-[#111111] px-8 py-16 flex flex-col items-center text-center animate-pulse">
-        <div className="w-12 h-12 bg-rule dark:bg-[#2A2A2A] rounded-full mb-6" />
-        <div className="h-4 w-64 bg-rule dark:bg-[#2A2A2A] rounded mb-3" />
-        <div className="h-3 w-48 bg-rule dark:bg-[#2A2A2A] rounded" />
+      <div className="border border-rule dark:border-night-rule bg-paper-soft dark:bg-night-surface px-8 py-16 flex flex-col items-center text-center animate-pulse">
+        <div className="w-12 h-12 bg-rule dark:bg-night-rule rounded-full mb-6" />
+        <div className="h-4 w-64 bg-rule dark:bg-night-rule rounded mb-3" />
+        <div className="h-3 w-48 bg-rule dark:bg-night-rule rounded" />
       </div>
     );
   }
@@ -59,16 +59,16 @@ export function ABCWFormGate() {
   // Form is locked — show countdown
   if (timeLeft !== null && timeLeft !== undefined) {
     return (
-      <div className="border border-rule dark:border-[#1E1E1E] bg-paper-soft dark:bg-[#111111] px-8 py-16 flex flex-col items-center text-center">
-        <div className="text-ink-light dark:text-[#4B5563] mb-6">
+      <div className="border border-rule dark:border-night-rule bg-paper-soft dark:bg-night-surface px-8 py-16 flex flex-col items-center text-center">
+        <div className="text-ink-light dark:text-night-subtle mb-6">
           <LockIcon />
         </div>
 
-        <p className="editorial-label mb-3">Form Opens On</p>
-        <p className="font-serif text-2xl text-ink dark:text-[#E8E6E1] font-medium mb-2">
+        <p className="eyebrow mb-3">Form Opens On</p>
+        <p className="font-sans text-2xl text-ink dark:text-night-text font-medium mb-2">
           17 July 2026
         </p>
-        <p className="text-sm text-ink-muted dark:text-[#6B7280] font-sans mb-10 max-w-sm leading-relaxed">
+        <p className="text-sm text-ink-muted dark:text-night-muted font-sans mb-10 max-w-sm leading-relaxed">
           The ABCW entry form is not yet open. It will unlock automatically on 17 July 2026 at 12:00 AM IST. Come back then to submit your entry.
         </p>
 
@@ -81,12 +81,12 @@ export function ABCWFormGate() {
             { value: timeLeft.seconds, label: "Sec" },
           ].map((unit, i) => (
             <div key={i} className="flex flex-col items-center">
-              <div className="bg-ink dark:bg-[#E8E6E1] px-3 py-2 min-w-[56px] flex items-center justify-center">
-                <span className="font-serif text-2xl text-white dark:text-ink font-medium leading-none tabular-nums">
+              <div className="bg-ink dark:bg-night-text px-3 py-2 min-w-[56px] flex items-center justify-center">
+                <span className="font-sans text-2xl text-white dark:text-ink font-medium leading-none tabular-nums">
                   {pad(unit.value)}
                 </span>
               </div>
-              <span className="text-[10px] font-sans text-ink-muted dark:text-[#6B7280] mt-1.5 tracking-wider uppercase">
+              <span className="text-[10px] font-sans text-ink-muted dark:text-night-muted mt-1.5 tracking-wider uppercase">
                 {unit.label}
               </span>
             </div>

@@ -1,17 +1,27 @@
 import type { MetadataRoute } from "next";
+import { getCatalog } from "@/lib/catalog/store";
+import { getContent } from "@/lib/content/server";
+import { SITE_URL } from "@/data/ecosystem";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nishantcreations.com";
-  const now = new Date();
+const indexablePaths = [
+  "/",
+  "/explore",
+  "/catalogue",
+  "/products",
+  "/team",
+  "/submissions",
+  "/contact",
+  "/terms",
+  "/concerts",
+  "/browser-memory/pro",
+  "/privacy",
+  "/cozy-colony/privacy",
+  "/iamristaf/privacy",
+  "/nccalculator/privacy",
+];
 
-  return [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/team`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/submissions`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/cozy-colony`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/cozy-colony/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-  ];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [offerings, books, additionalProducts, events] = await Promise.all([getContent("offerings"), getContent("books"), getContent("products"), getCatalog("events")]);
+  return [...indexablePaths, ...offerings.map((offering) => offering.path),
+    ...additionalProducts.map((product) => product.path), ...books.map((book) => `/catalogue/${book.id}`), ...events.map((event) => `/concerts/${event.slug}`)].map((path) => ({ url: new URL(path, SITE_URL).href }));
 }

@@ -65,3 +65,16 @@ export function validateManuscriptFile(file: File): string | null {
 
   return null;
 }
+/** Uploads an image (cover, logo, photo) and returns its secure URL. Requires the unsigned preset to allow images. */
+export async function uploadImageToCloudinary(file: File): Promise<string> {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", UPLOAD_PRESET);
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body: formData });
+  if (!response.ok) throw new Error("The image couldn’t be uploaded.");
+  const data = await response.json() as { secure_url?: string };
+  if (!data.secure_url) throw new Error("The image couldn’t be uploaded.");
+  return data.secure_url;
+}
+
+export const imageUploadsEnabled = Boolean(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME && process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET);

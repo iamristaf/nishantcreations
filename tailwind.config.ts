@@ -13,16 +13,26 @@ const config: Config = {
       },
       colors: {
         ink: {
-          DEFAULT: "#0D0D0D",
-          muted: "#4B5563",
-          light: "#9CA3AF",
+          DEFAULT: "#25231F",
+          muted: "#57534B",
+          light: "#685F51",
         },
         paper: {
           DEFAULT: "#FFFFFF",
-          warm: "#FAFAF8",
-          soft: "#F5F5F3",
+          warm: "#F8F6F1",
+          soft: "#F1EDE4",
         },
-        rule: "#E5E4E0",
+        rule: "#E2DCD0",
+        accent: "var(--accent)",
+        night: {
+          DEFAULT: "#191816",
+          surface: "#23211E",
+          soft: "#2B2823",
+          rule: "#403B33",
+          text: "#F4F0E7",
+          muted: "#C6BDAF",
+          subtle: "#ACA293",
+        },
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease-out forwards",
@@ -36,14 +46,6 @@ const config: Config = {
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
-        },
-        awardSpin: {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        awardSweep: {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(300%)" },
         },
       },
     },
